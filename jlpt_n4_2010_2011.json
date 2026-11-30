@@ -1,0 +1,707 @@
+{
+  "meta": {
+    "title": "JLPT N4 Past Paper - 2010-2011",
+    "paperId": "2010-2011",
+    "yearLabel": "2010-2011年",
+    "targetExam": "JLPT N4",
+    "generatedOn": "2026-11-30",
+    "schemaVersion": "1.0"
+  },
+  "sections": {
+    "kanji": [
+      {
+        "id": "2010-K-01",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "このほんだなは自分でつくりました。",
+        "targetWord": "自分",
+        "targetKanji": [
+          "自",
+          "分"
+        ],
+        "options": [
+          "しぶん",
+          "じぶん",
+          "じいぷん",
+          "じいぶん"
+        ],
+        "correctIndex": 1,
+        "explanation": "「自分（じぶん）」means 'oneself'."
+      },
+      {
+        "id": "2010-K-02",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "この旅館はとてもゆうめいです。",
+        "targetWord": "旅館",
+        "targetKanji": [
+          "旅",
+          "館"
+        ],
+        "options": [
+          "りょうかん",
+          "りょうがん",
+          "りょかん",
+          "りょがん"
+        ],
+        "correctIndex": 2,
+        "explanation": "「旅館（りょかん）」means 'traditional Japanese inn'."
+      },
+      {
+        "id": "2010-K-03",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "今は特にほしいものはありません。",
+        "targetWord": "特に",
+        "targetKanji": [
+          "特"
+        ],
+        "options": [
+          "さきに",
+          "べつに",
+          "すぐに",
+          "とくに"
+        ],
+        "correctIndex": 3,
+        "explanation": "「特に（とくに）」means 'especially / particularly'."
+      },
+      {
+        "id": "2010-K-04",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "なつやすみのよていが決まりました。",
+        "targetWord": "決まりました",
+        "targetKanji": [
+          "決"
+        ],
+        "options": [
+          "あつまりました",
+          "きまりました",
+          "はじまりました",
+          "とまりました"
+        ],
+        "correctIndex": 1,
+        "explanation": "「決まる（きまる）」means 'to be decided'."
+      },
+      {
+        "id": "2010-K-05",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "この国はロボットのぎじゅつが進んでいる。",
+        "targetWord": "進んで",
+        "targetKanji": [
+          "進"
+        ],
+        "options": [
+          "つづんで",
+          "すずんで",
+          "つつんで",
+          "すすんで"
+        ],
+        "correctIndex": 3,
+        "explanation": "「進む（すすむ）」means 'to advance / make progress'."
+      },
+      {
+        "id": "2010-K-06",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "スーツケースを運んでいます。",
+        "targetWord": "運んで",
+        "targetKanji": [
+          "運"
+        ],
+        "options": [
+          "かんで",
+          "ふんで",
+          "はこんで",
+          "たのんで"
+        ],
+        "correctIndex": 2,
+        "explanation": "「運ぶ（はこぶ）」means 'to carry / transport'."
+      },
+      {
+        "id": "2010-K-07",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "空港までバスで行きます。",
+        "targetWord": "空港",
+        "targetKanji": [
+          "空",
+          "港"
+        ],
+        "options": [
+          "こうく",
+          "こうくう",
+          "くうこ",
+          "くうこう"
+        ],
+        "correctIndex": 3,
+        "explanation": "「空港（くうこう）」means 'airport'."
+      },
+      {
+        "id": "2010-K-08",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "あさよりかぜがすこし弱くなりました。",
+        "targetWord": "弱く",
+        "targetKanji": [
+          "弱"
+        ],
+        "options": [
+          "よわく",
+          "つよく",
+          "おそく",
+          "はやく"
+        ],
+        "correctIndex": 0,
+        "explanation": "「弱い（よわい）」means 'weak'."
+      },
+      {
+        "id": "2010-K-09",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "新しい住所を教えてください。",
+        "targetWord": "住所",
+        "targetKanji": [
+          "住",
+          "所"
+        ],
+        "options": [
+          "じゅうしょ",
+          "じゅうしょう",
+          "じゅじょ",
+          "じゅじょう"
+        ],
+        "correctIndex": 0,
+        "explanation": "「住所（じゅうしょ）」means 'address'."
+      },
+      {
+        "id": "2010-K-10",
+        "mondai": 2,
+        "subType": "orthography",
+        "prompt": "このカメラのつかいかたをせつめいしてください。",
+        "targetReading": "せつめい",
+        "targetKanji": [
+          "説",
+          "明"
+        ],
+        "options": [
+          "訳明",
+          "設明",
+          "説明",
+          "記明"
+        ],
+        "correctIndex": 2,
+        "explanation": "「説明（せつめい）」means 'explanation'."
+      },
+      {
+        "id": "2010-K-11",
+        "mondai": 2,
+        "subType": "orthography",
+        "prompt": "わたしはいつもあさ7時におきます。",
+        "targetReading": "おきます",
+        "targetKanji": [
+          "起"
+        ],
+        "options": [
+          "起きます",
+          "置きます",
+          "措きます",
+          "押きます"
+        ],
+        "correctIndex": 0,
+        "explanation": "「起きる（おきる）」means 'to wake up / get up'."
+      },
+      {
+        "id": "2010-K-12",
+        "mondai": 2,
+        "subType": "orthography",
+        "prompt": "ちかてつのえきはここからとおいです。",
+        "targetReading": "とおい",
+        "targetKanji": [
+          "遠"
+        ],
+        "options": [
+          "近い",
+          "遠い",
+          "違い",
+          "通い"
+        ],
+        "correctIndex": 1,
+        "explanation": "「遠い（とおい）」means 'far / distant'."
+      },
+      {
+        "id": "2010-K-13",
+        "mondai": 2,
+        "subType": "orthography",
+        "prompt": "毎日やさいを食べます。",
+        "targetReading": "やさい",
+        "targetKanji": [
+          "野",
+          "菜"
+        ],
+        "options": [
+          "理菜",
+          "也祭",
+          "家菜",
+          "野菜"
+        ],
+        "correctIndex": 3,
+        "explanation": "「野菜（やさい）」means 'vegetables'."
+      },
+      {
+        "id": "2010-K-14",
+        "mondai": 2,
+        "subType": "orthography",
+        "prompt": "目をとじてください。",
+        "targetReading": "とじて",
+        "targetKanji": [
+          "閉"
+        ],
+        "options": [
+          "賭じて",
+          "開じて",
+          "閉じて",
+          "関じて"
+        ],
+        "correctIndex": 2,
+        "explanation": "「閉じる（とじる）」means 'to close / shut'."
+      },
+      {
+        "id": "2010-K-15",
+        "mondai": 2,
+        "subType": "orthography",
+        "prompt": "この店は9時から6時までえいぎょうしています。",
+        "targetReading": "えいぎょう",
+        "targetKanji": [
+          "営",
+          "業"
+        ],
+        "options": [
+          "宮業",
+          "営業",
+          "宮事",
+          "営事"
+        ],
+        "correctIndex": 1,
+        "explanation": "「営業（えいぎょう）」means 'business / operation'."
+      }
+    ],
+    "vocabulary": [
+      {
+        "id": "2010-V-16",
+        "mondai": 3,
+        "subType": "context",
+        "prompt": "大学の（　）がこの会社につとめています。",
+        "targetWord": "先輩",
+        "reading": "せんぱい",
+        "options": [
+          "せんぱい",
+          "しゃいん",
+          "てんいん",
+          "しゃちょう"
+        ],
+        "correctIndex": 0,
+        "explanation": "「大学の先輩」means 'senior from university'."
+      },
+      {
+        "id": "2010-V-17",
+        "mondai": 3,
+        "subType": "context",
+        "prompt": "あそこでタクシーを（　）。",
+        "targetWord": "拾いましょう",
+        "reading": "ひろいましょう",
+        "options": [
+          "はらいましょう",
+          "ひろいましょう",
+          "なおしましょう",
+          "さがしましょう"
+        ],
+        "correctIndex": 1,
+        "explanation": "「タクシーを拾う」is a natural collocation meaning 'to hail/catch a taxi'."
+      },
+      {
+        "id": "2010-V-18",
+        "mondai": 3,
+        "subType": "context",
+        "prompt": "このみちはせまいから、（　）してうんてんしてください。",
+        "targetWord": "注意",
+        "reading": "ちゅうい",
+        "options": [
+          "あんしん",
+          "ちゅうい",
+          "しっぱい",
+          "さんせい"
+        ],
+        "correctIndex": 1,
+        "explanation": "「注意して運転する」means 'to drive carefully'."
+      },
+      {
+        "id": "2010-V-19",
+        "mondai": 3,
+        "subType": "context",
+        "prompt": "きょうは（　）がわるいから、ふじさんが見えません。",
+        "targetWord": "天気",
+        "reading": "てんき",
+        "options": [
+          "きぶん",
+          "けしき",
+          "てんき",
+          "くうき"
+        ],
+        "correctIndex": 2,
+        "explanation": "「天気が悪い」means 'the weather is bad'."
+      },
+      {
+        "id": "2010-V-20",
+        "mondai": 3,
+        "subType": "context",
+        "prompt": "まどから（　）かぜが入ってきます。",
+        "targetWord": "すずしい",
+        "reading": "すずしい",
+        "options": [
+          "すずしい",
+          "あたたかい",
+          "さむい",
+          "あつい"
+        ],
+        "correctIndex": 0,
+        "explanation": "「涼しい風（すずしいかぜ）」means 'a cool breeze'."
+      },
+      {
+        "id": "2010-V-21",
+        "mondai": 3,
+        "subType": "context",
+        "prompt": "こどものとき、よくかわで（　）しました。",
+        "targetWord": "水泳",
+        "reading": "すいえい",
+        "options": [
+          "さんぽ",
+          "すいえい",
+          "りょこう",
+          "うんどう"
+        ],
+        "correctIndex": 1,
+        "explanation": "「水泳（すいえい）」means 'swimming'."
+      },
+      {
+        "id": "2010-V-26",
+        "mondai": 4,
+        "subType": "paraphrase",
+        "prompt": "わたしはやまださんをかいものにさそいました。",
+        "targetWord": "さそいました",
+        "options": [
+          "わたしはやまださんに「今日はかいものにいけません」と言いました。",
+          "わたしはやまださんに「今日からかいものに行ってきます」と言いました。",
+          "わたしはやまださんに「かいものに行ってきてください」と言いました。",
+          "わたしはやまださんに「いっしょにかいものにいきませんか」と言いました。"
+        ],
+        "correctIndex": 3,
+        "explanation": "「誘う（さそう）」means 'to invite someone to join you'."
+      },
+      {
+        "id": "2010-V-27",
+        "mondai": 4,
+        "subType": "paraphrase",
+        "prompt": "このへんはいつもにぎやかです。",
+        "targetWord": "このへん",
+        "options": [
+          "このちかく",
+          "このへや",
+          "このまち",
+          "このみせ"
+        ],
+        "correctIndex": 0,
+        "explanation": "「この辺（このへん）」means 'around here / this neighborhood (この近く)'."
+      },
+      {
+        "id": "2010-V-28",
+        "mondai": 4,
+        "subType": "paraphrase",
+        "prompt": "あしたのパーティーはちゅうしになりました。",
+        "targetWord": "ちゅうし",
+        "options": [
+          "おわりました",
+          "はじまりました",
+          "なくなりました",
+          "きまりました"
+        ],
+        "correctIndex": 2,
+        "explanation": "「中止（ちゅうし）になる」means 'to be canceled (なくなる)'."
+      },
+      {
+        "id": "2010-V-31",
+        "mondai": 5,
+        "subType": "usage",
+        "targetWord": "とちゅう",
+        "options": [
+          "こんやのとちゅう、雨がふるでしょう。",
+          "まるいテーブルのとちゅうにケーキをおきました。",
+          "ビルとビルのとちゅうからうみが見えます。",
+          "かいぎのとちゅうで電話がなりました。"
+        ],
+        "correctIndex": 3,
+        "explanation": "「途中（とちゅう）」is used for 'in the middle of an action, event, or route' (会議の途中で)."
+      },
+      {
+        "id": "2010-V-32",
+        "mondai": 5,
+        "subType": "usage",
+        "targetWord": "くらべる",
+        "options": [
+          "ふたつのくつをくらべて、やすいほうをかいました。",
+          "きのうのテストときょうのテストをくらべて、べんきょうしました。",
+          "えきのまえでともだちとじかんをくらべました。",
+          "このへやはまえのへやよりひろさをくらべました。"
+        ],
+        "correctIndex": 0,
+        "explanation": "「比べる（くらべる）」means 'to compare two items'."
+      }
+    ],
+    "grammar": [
+      {
+        "id": "2010-G-01",
+        "mondai": 1,
+        "subType": "sentence_grammar",
+        "prompt": "チーズはぎゅうにゅう（　）作られます。",
+        "grammarPoint": "〜から作られる (raw material transformed)",
+        "options": [
+          "から",
+          "が",
+          "に",
+          "まで"
+        ],
+        "correctIndex": 0,
+        "explanation": "Use「から」when the raw material changes state/form (milk → cheese)."
+      },
+      {
+        "id": "2010-G-02",
+        "mondai": 1,
+        "subType": "sentence_grammar",
+        "prompt": "あした雨が（　）、サッカーの試合は中止です。",
+        "grammarPoint": "〜たら (conditional: if/when)",
+        "options": [
+          "ふると",
+          "ふれば",
+          "ふったら",
+          "ふるなら"
+        ],
+        "correctIndex": 2,
+        "explanation": "「〜たら」expresses a one-time future condition ('If it rains tomorrow...')."
+      },
+      {
+        "id": "2010-G-03",
+        "mondai": 1,
+        "subType": "sentence_grammar",
+        "prompt": "子どものとき、よく母に本を（　）。",
+        "grammarPoint": "〜てもらう (receiving a favor)",
+        "options": [
+          "読んであげました",
+          "読んでくれました",
+          "読んでもらいました",
+          "読みました"
+        ],
+        "correctIndex": 2,
+        "explanation": "When the subject is 'I' (わたし) receiving an action from someone else (母に), use「〜てもらいました」."
+      },
+      {
+        "id": "2010-G-04",
+        "mondai": 1,
+        "subType": "sentence_grammar",
+        "prompt": "このじしょは小さくて（　）やすいです。",
+        "grammarPoint": "V-ます stem + やすい (easy to do)",
+        "options": [
+          "もち",
+          "もつ",
+          "もって",
+          "もった"
+        ],
+        "correctIndex": 0,
+        "explanation": "Attach「やすい」to the ます-stem (持ちやすい = easy to carry)."
+      },
+      {
+        "id": "2010-G-05",
+        "mondai": 1,
+        "subType": "sentence_grammar",
+        "prompt": "かぜをひいている（　）、きょうはプールに入りません。",
+        "grammarPoint": "〜ので (reason/cause)",
+        "options": [
+          "のに",
+          "ので",
+          "し",
+          "から"
+        ],
+        "correctIndex": 1,
+        "explanation": "Plain form「ひいている」connects directly to「ので」to give a polite/objective reason."
+      },
+      {
+        "id": "2010-G-16",
+        "mondai": 2,
+        "subType": "composition_scramble",
+        "sentencePrefix": "このパーティーは",
+        "slots": [
+          "___",
+          "___",
+          "★",
+          "___"
+        ],
+        "sentenceSuffix": "入れません。",
+        "options": [
+          "を",
+          "しか",
+          "チケット",
+          "買った人"
+        ],
+        "correctOrderIndices": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "starCorrectIndex": 3,
+        "fullSentence": "このパーティーは チケット を 買った人 しか 入れません。",
+        "grammarPoint": "〜しか〜ない (only)",
+        "explanation": "チケット(3) → を(1) → 買った人(4) → しか(2)."
+      },
+      {
+        "id": "2010-G-17",
+        "mondai": 2,
+        "subType": "composition_scramble",
+        "sentencePrefix": "きのう買った",
+        "slots": [
+          "___",
+          "___",
+          "★",
+          "___"
+        ],
+        "sentenceSuffix": "しまいました。",
+        "options": [
+          "を",
+          "なくして",
+          "かばん",
+          "どこかに"
+        ],
+        "correctOrderIndices": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "starCorrectIndex": 3,
+        "fullSentence": "きのう買った かばん を どこかに なくして しまいました。",
+        "grammarPoint": "〜てしまう (regrettable completion)",
+        "explanation": "かばん(3) → を(1) → どこかに(4) → なくして(2)."
+      },
+      {
+        "id": "2010-G-18",
+        "mondai": 2,
+        "subType": "composition_scramble",
+        "sentencePrefix": "わたしは",
+        "slots": [
+          "___",
+          "___",
+          "★",
+          "___"
+        ],
+        "sentenceSuffix": "あります。",
+        "options": [
+          "こと",
+          "ふじさんに",
+          "が",
+          "のぼった"
+        ],
+        "correctOrderIndices": [
+          1,
+          3,
+          0,
+          2
+        ],
+        "starCorrectIndex": 0,
+        "fullSentence": "わたしは ふじさんに のぼった こと が あります。",
+        "grammarPoint": "V-たことがある (past experience)",
+        "explanation": "ふじさんに(2) → のぼった(4) → こと(1) → が(3)."
+      }
+    ],
+    "reading": [
+      {
+        "id": "2010-R-01",
+        "mondai": 4,
+        "subType": "short_passage",
+        "contextNote": "会社の山川さんの机の上に、この手紙があります。",
+        "passage": "山川さん\nさくらデパートのヨウさんから電話がありました。\n山川さんが送ったファックスについて、質問があるそうです。\nヨウさんに電話をしてください（01-3333-2323）。\n2時までは会議なので、電話に出られないそうです。\n田中\n8月24日 12:50",
+        "questions": [
+          {
+            "id": "2010-R-01-Q1",
+            "prompt": "これを読んで、山川さんが何をしなければならないか。",
+            "options": [
+              "2時までにヨウさんに電話をします。",
+              "2時までにヨウさんにファックスを送ります。",
+              "2時すぎにヨウさんに電話をします。",
+              "2時すぎにヨウさんにファックスを送ります。"
+            ],
+            "correctIndex": 2,
+            "explanation": "「2時までは会議なので、電話に出られないそうです」→ Yamakawa must call after 2:00 (2時すぎに)."
+          }
+        ]
+      },
+      {
+        "id": "2010-R-02",
+        "mondai": 5,
+        "subType": "medium_passage",
+        "title": "休みのアルバイト",
+        "author": "ヤンミン",
+        "passage": "わたしは夏休みに、一週間に三日、本屋でアルバイトをしました。とても広い店でお客さんもおおぜい来ました。初めのころは本の場所を覚えたり、並べ方を教えてもらったり、することがたくさんあって大変でしたから、①一日がとても短いと思いました。\nだんだん慣れましたが、失敗もありました。お客さんに「袋に入れましょうか。」と聞くと、②「いいです。」と言われました。わたしは「入れたほうがいいです。」という意味だと思って、本を袋に入れましたが、違いました。\nまた、ペットの本をさがしているお客さんを、③家具の本のところへ案内してしまったこともありました。ペットがベッドと聞こえたのです。\nアルバイトを始めて一か月になるころ、店のみんなに「よくがんばっていますね。」と言ってもらって、とてもうれしかったです。お客さんへのサービスのしかたも知ることができました。学校では勉強できない、よい経験ができました。\nいちばんうれしかったのは、自分で働いてお金をもらったことです。アルバイトをして、働くことの大変さ、お金の大切さを知りました。",
+        "questions": [
+          {
+            "id": "2010-R-02-Q1",
+            "prompt": "①「一日がとても短いと思いました」とありますが、どうしてですか。",
+            "options": [
+              "夏休みに一週間アルバイトをしたから",
+              "お客様を接待するのは大変だったから",
+              "まだ仕事に慣れなかったから",
+              "一日中、ずっと本や雑誌を並べていたから"
+            ],
+            "correctIndex": 3,
+            "explanation": "There were so many tasks to learn and do all day that time passed quickly."
+          },
+          {
+            "id": "2010-R-02-Q2",
+            "prompt": "お客さんの②「いいです。」は、どんな意味でしたか。",
+            "options": [
+              "「袋が要ります」とお客様が言いました。",
+              "「袋が要りません」とお客様が言いました。",
+              "「袋に入れてください」とお客様が言いました。",
+              "「自分で袋に入れます」とお客様が言いました。"
+            ],
+            "correctIndex": 1,
+            "explanation": "In polite Japanese refusals, 「いいです」means 'No thank you / I don't need a bag'."
+          },
+          {
+            "id": "2010-R-02-Q3",
+            "prompt": "③「家具の本のところへ案内してしまった」とありますが、どうしてですか。",
+            "options": [
+              "まだお店の中がよくわからなかったから",
+              "ペットの本は家具の本の隣にあったから",
+              "お客さんに家具の本の場所を聞かれたから",
+              "お客さんの言った言葉を間違えて聞いたから"
+            ],
+            "correctIndex": 3,
+            "explanation": "The narrator misheard 'pet' (ペット) as 'bed' (ベッド)."
+          },
+          {
+            "id": "2010-R-02-Q4",
+            "prompt": "ヤンさんがアルバイトをして、特にうれしかったことは何ですか。",
+            "options": [
+              "店のみんなにほめてもらったこと",
+              "自分の力でお金を手に入れたこと",
+              "学校では習えない日本語を知ったこと",
+              "サービスのしかたについて勉強できたこと"
+            ],
+            "correctIndex": 1,
+            "explanation": "「いちばんうれしかったのは、自分で働いてお金をもらったことです。」"
+          }
+        ]
+      }
+    ]
+  }
+}

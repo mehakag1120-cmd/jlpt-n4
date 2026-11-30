@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "title": "JLPT N4 Past Paper - December 2021",
+    "paperId": "2021-12",
+    "yearLabel": "2021年12月",
+    "targetExam": "JLPT N4",
+    "generatedOn": "2026-11-30",
+    "schemaVersion": "1.0"
+  },
+  "sections": {
+    "kanji": [
+      {
+        "id": "202112-K-01",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "この会社ではたらいています。",
+        "targetWord": "会社",
+        "targetKanji": [
+          "会",
+          "社"
+        ],
+        "options": [
+          "かいしゃ",
+          "かいじゃ",
+          "がいしゃ",
+          "がいじゃ"
+        ],
+        "correctIndex": 0,
+        "explanation": "「会社（かいしゃ）」means 'company'."
+      },
+      {
+        "id": "202112-K-02",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "あしたの朝は早いですね。",
+        "targetWord": "早い",
+        "targetKanji": [
+          "早"
+        ],
+        "options": [
+          "はやい",
+          "おそい",
+          "ながい",
+          "みじかい"
+        ],
+        "correctIndex": 0,
+        "explanation": "「早い（はやい）」means 'early'."
+      },
+      {
+        "id": "202112-K-03",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "先生に手紙を送りました。",
+        "targetWord": "送りました",
+        "targetKanji": [
+          "送"
+        ],
+        "options": [
+          "おくりました",
+          "かりました",
+          "かえしました",
+          "とりました"
+        ],
+        "correctIndex": 0,
+        "explanation": "「送る（おくる）」means 'to send'."
+      },
+      {
+        "id": "202112-K-10",
+        "mondai": 2,
+        "subType": "orthography",
+        "prompt": "らいしゅうのどよう日にパーティーをします。",
+        "targetReading": "どよう",
+        "targetKanji": [
+          "土",
+          "曜"
+        ],
+        "options": [
+          "土曜",
+          "日曜",
+          "木曜",
+          "金曜"
+        ],
+        "correctIndex": 0,
+        "explanation": "「土曜日（どようび）」means 'Saturday'."
+      },
+      {
+        "id": "202112-K-11",
+        "mondai": 2,
+        "subType": "orthography",
+        "prompt": "このみちをみぎにまがってください。",
+        "targetReading": "みぎ",
+        "targetKanji": [
+          "右"
+        ],
+        "options": [
+          "左",
+          "右",
+          "前",
+          "後"
+        ],
+        "correctIndex": 1,
+        "explanation": "「右（みぎ）」means 'right (direction)'."
+      }
+    ],
+    "vocabulary": [
+      {
+        "id": "202112-V-16",
+        "mondai": 3,
+        "subType": "context",
+        "prompt": "きのうは（　）がいたくて、びょういんへ行きました。",
+        "targetWord": "おなか",
+        "reading": "おなか",
+        "options": [
+          "おなか",
+          "くつ",
+          "かばん",
+          "つくえ"
+        ],
+        "correctIndex": 0,
+        "explanation": "「おなかが痛い」means 'to have a stomachache'."
+      },
+      {
+        "id": "202112-V-25",
+        "mondai": 4,
+        "subType": "paraphrase",
+        "prompt": "このじしょはとてもべんりです。",
+        "targetWord": "べんり",
+        "options": [
+          "つかいやすいです",
+          "おもいです",
+          "たかいです",
+          "ふるいです"
+        ],
+        "correctIndex": 0,
+        "explanation": "「便利（べんり）」means 'convenient / easy to use (使いやすい)'."
+      },
+      {
+        "id": "202112-V-30",
+        "mondai": 5,
+        "subType": "usage",
+        "targetWord": "あんない",
+        "options": [
+          "ともだちをとうきょうのまちへあんないしました。",
+          "このりょうりはとてもあんないです。",
+          "あしたはあんないのてんきになるでしょう。",
+          "えきのまえであんないをかいました。"
+        ],
+        "correctIndex": 0,
+        "explanation": "「案内する（あんないする）」means 'to show someone around / guide'."
+      }
+    ],
+    "grammar": [
+      {
+        "id": "202112-G-01",
+        "mondai": 1,
+        "subType": "sentence_grammar",
+        "prompt": "にほんへ行く（　）、パスポートをつくりました。",
+        "grammarPoint": "〜ために (purpose: in order to)",
+        "options": [
+          "ために",
+          "ように",
+          "ので",
+          "のに"
+        ],
+        "correctIndex": 0,
+        "explanation": "Volitional/intentional action +「ために」expresses purpose ('In order to go to Japan, I made a passport')."
+      },
+      {
+        "id": "202112-G-16",
+        "mondai": 2,
+        "subType": "composition_scramble",
+        "sentencePrefix": "あしたは",
+        "slots": [
+          "___",
+          "___",
+          "★",
+          "___"
+        ],
+        "sentenceSuffix": "おもいます。",
+        "options": [
+          "ふる",
+          "雨が",
+          "と",
+          "たぶん"
+        ],
+        "correctOrderIndices": [
+          3,
+          1,
+          0,
+          2
+        ],
+        "starCorrectIndex": 0,
+        "fullSentence": "あしたは たぶん 雨が ふる と おもいます。",
+        "grammarPoint": "〜と思う (expressing opinion/prediction)",
+        "explanation": "たぶん(4) → 雨が(2) → ふる(1) → と(3)."
+      }
+    ],
+    "reading": [
+      {
+        "id": "202112-R-01",
+        "mondai": 4,
+        "subType": "short_passage",
+        "contextNote": "パクさんがリーさんにメッセージを送りました。",
+        "passage": "リーさん\nあしたの日本語の授業ですが、教室が変わりました。\nいつもの301教室ではなくて、4階の405教室です。\n時間は同じで、午前10時からです。\nまちがえないようにしてください。\nパク",
+        "questions": [
+          {
+            "id": "202112-R-01-Q1",
+            "prompt": "あしたの日本語の授業はどこでありますか。",
+            "options": [
+              "301教室",
+              "401教室",
+              "405教室",
+              "305教室"
+            ],
+            "correctIndex": 2,
+            "explanation": "The classroom changed from 301 to Room 405 on the 4th floor."
+          }
+        ]
+      }
+    ]
+  }
+}

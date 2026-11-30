@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "title": "JLPT N4 Past Paper - July 2014",
+    "paperId": "2014-07",
+    "yearLabel": "2014年7月",
+    "targetExam": "JLPT N4",
+    "generatedOn": "2026-11-30",
+    "schemaVersion": "1.0"
+  },
+  "sections": {
+    "kanji": [
+      {
+        "id": "201407-K-01",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "この箱の中に古い写真が入っています。",
+        "targetWord": "写真",
+        "targetKanji": [
+          "写",
+          "真"
+        ],
+        "options": [
+          "しゃしん",
+          "しゃじん",
+          "ちゃしん",
+          "じゃしん"
+        ],
+        "correctIndex": 0,
+        "explanation": "「写真（しゃしん）」means 'photograph'."
+      },
+      {
+        "id": "201407-K-02",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "日本の生活に慣れましたか。",
+        "targetWord": "生活",
+        "targetKanji": [
+          "生",
+          "活"
+        ],
+        "options": [
+          "せいかつ",
+          "しょうかち",
+          "せいがち",
+          "しょうかつ"
+        ],
+        "correctIndex": 0,
+        "explanation": "「生活（せいかつ）」means 'daily life / living'."
+      },
+      {
+        "id": "201407-K-03",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "きのうは図書館で本を借りました。",
+        "targetWord": "借りました",
+        "targetKanji": [
+          "借"
+        ],
+        "options": [
+          "かりました",
+          "かしました",
+          "おくりました",
+          "とりました"
+        ],
+        "correctIndex": 0,
+        "explanation": "「借りる（かりる）」means 'to borrow'."
+      },
+      {
+        "id": "201407-K-10",
+        "mondai": 2,
+        "subType": "orthography",
+        "prompt": "まいあさこうえんをさんぽします。",
+        "targetReading": "さんぽ",
+        "targetKanji": [
+          "散",
+          "歩"
+        ],
+        "options": [
+          "散歩",
+          "山歩",
+          "参歩",
+          "産歩"
+        ],
+        "correctIndex": 0,
+        "explanation": "「散歩（さんぽ）」means 'a walk / stroll'."
+      },
+      {
+        "id": "201407-K-11",
+        "mondai": 2,
+        "subType": "orthography",
+        "prompt": "おとうとはえをかくのがじょうずです。",
+        "targetReading": "じょうず",
+        "targetKanji": [
+          "上",
+          "手"
+        ],
+        "options": [
+          "上手",
+          "下手",
+          "歌手",
+          "選手"
+        ],
+        "correctIndex": 0,
+        "explanation": "「上手（じょうず）」means 'skillful / good at'."
+      }
+    ],
+    "vocabulary": [
+      {
+        "id": "201407-V-16",
+        "mondai": 3,
+        "subType": "context",
+        "prompt": "このりんごは（　）ておいしいです。",
+        "targetWord": "あまく",
+        "reading": "あまく",
+        "options": [
+          "あまく",
+          "からく",
+          "にがく",
+          "すっぱく"
+        ],
+        "correctIndex": 0,
+        "explanation": "「甘い（あまい）」means 'sweet'."
+      },
+      {
+        "id": "201407-V-25",
+        "mondai": 4,
+        "subType": "paraphrase",
+        "prompt": "りょこうのにもつはもうよういしました。",
+        "targetWord": "よういしました",
+        "options": [
+          "じゅんびしました",
+          "かたづけました",
+          "おくりました",
+          "なおしました"
+        ],
+        "correctIndex": 0,
+        "explanation": "「用意する（よういする）」is synonymous with「準備する（じゅんびする）」('to prepare')."
+      },
+      {
+        "id": "201407-V-30",
+        "mondai": 5,
+        "subType": "usage",
+        "targetWord": "やくそく",
+        "options": [
+          "ともだちとえいがを見るやくそくをしました。",
+          "このへやのやくそくはきれいです。",
+          "あしたはやくそくがわるいから、うちでやすみます。",
+          "えきのまえでやくそくをひろいました。"
+        ],
+        "correctIndex": 0,
+        "explanation": "「約束をする（やくそくをする）」means 'to make a promise / appointment'."
+      }
+    ],
+    "grammar": [
+      {
+        "id": "201407-G-01",
+        "mondai": 1,
+        "subType": "sentence_grammar",
+        "prompt": "にほんごのしんぶんが読める（　）なりたいです。",
+        "grammarPoint": "〜ようになる (goal/change in state)",
+        "options": [
+          "ように",
+          "ために",
+          "ことに",
+          "そうに"
+        ],
+        "correctIndex": 0,
+        "explanation": "Potential verb +「ようになる」expresses coming to be able to do something."
+      },
+      {
+        "id": "201407-G-16",
+        "mondai": 2,
+        "subType": "composition_scramble",
+        "sentencePrefix": "わたしは",
+        "slots": [
+          "___",
+          "___",
+          "★",
+          "___"
+        ],
+        "sentenceSuffix": "つもりです。",
+        "options": [
+          "へ",
+          "くに",
+          "かえったら",
+          "はたらく"
+        ],
+        "correctOrderIndices": [
+          1,
+          0,
+          2,
+          3
+        ],
+        "starCorrectIndex": 2,
+        "fullSentence": "わたしは くに へ かえったら はたらく つもりです。",
+        "grammarPoint": "〜たら + 〜つもりです (plan after a condition)",
+        "explanation": "くに(2) → へ(1) → かえったら(3) → はたらく(4)."
+      }
+    ],
+    "reading": [
+      {
+        "id": "201407-R-01",
+        "mondai": 4,
+        "subType": "short_passage",
+        "contextNote": "ホアンさんが山田さんにメモを書きました。",
+        "passage": "山田さん\nさきに昼ごはんを食べに行きます。\n駅の近くの新しいカレー屋にいます。\n山田さんもよかったら来ませんか。\n1時ごろまでそこにいます。\nホアン（12:15）",
+        "questions": [
+          {
+            "id": "201407-R-01-Q1",
+            "prompt": "ホアンさんはどうしてこのメモを書きましたか。",
+            "options": [
+              "山田さんにカレー屋へ来てほしいから",
+              "山田さんに昼ごはんを買ってきてほしいから",
+              "1時ごろに駅で会いたいから",
+              "新しいカレー屋の場所を聞きたいから"
+            ],
+            "correctIndex": 0,
+            "explanation": "Hoang went ahead to the curry restaurant and invited Yamada to join if they'd like."
+          }
+        ]
+      }
+    ]
+  }
+}

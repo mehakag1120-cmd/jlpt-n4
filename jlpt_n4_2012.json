@@ -1,0 +1,310 @@
+{
+  "meta": {
+    "title": "JLPT N4 Past Paper - 2012",
+    "paperId": "2012",
+    "yearLabel": "2012年",
+    "targetExam": "JLPT N4",
+    "generatedOn": "2026-11-30",
+    "schemaVersion": "1.0"
+  },
+  "sections": {
+    "kanji": [
+      {
+        "id": "2012-K-01",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "この白い建物が図書館です。",
+        "targetWord": "建物",
+        "targetKanji": [
+          "建",
+          "物"
+        ],
+        "options": [
+          "たてもの",
+          "たてもん",
+          "けんぶつ",
+          "けんもの"
+        ],
+        "correctIndex": 0,
+        "explanation": "「建物（たてもの）」means 'building'."
+      },
+      {
+        "id": "2012-K-02",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "きのうは家族と食事に行きました。",
+        "targetWord": "食事",
+        "targetKanji": [
+          "食",
+          "事"
+        ],
+        "options": [
+          "しょくじ",
+          "しょくし",
+          "たべこと",
+          "しょくごと"
+        ],
+        "correctIndex": 0,
+        "explanation": "「食事（しょくじ）」means 'meal'."
+      },
+      {
+        "id": "2012-K-03",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "来月、国へ帰ります。",
+        "targetWord": "帰ります",
+        "targetKanji": [
+          "帰"
+        ],
+        "options": [
+          "おくります",
+          "とまります",
+          "かえります",
+          "のぼります"
+        ],
+        "correctIndex": 2,
+        "explanation": "「帰る（かえる）」means 'to return home'."
+      },
+      {
+        "id": "2012-K-04",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "先生に質問をしました。",
+        "targetWord": "質問",
+        "targetKanji": [
+          "質",
+          "問"
+        ],
+        "options": [
+          "しつもん",
+          "しちもん",
+          "しつとん",
+          "しちとん"
+        ],
+        "correctIndex": 0,
+        "explanation": "「質問（しつもん）」means 'question'."
+      },
+      {
+        "id": "2012-K-05",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "この町は工業がさかんです。",
+        "targetWord": "工業",
+        "targetKanji": [
+          "工",
+          "業"
+        ],
+        "options": [
+          "こうぎょう",
+          "こぎょう",
+          "くうぎょう",
+          "くぎょう"
+        ],
+        "correctIndex": 0,
+        "explanation": "「工業（こうぎょう）」means 'industry / manufacturing'."
+      },
+      {
+        "id": "2012-K-10",
+        "mondai": 2,
+        "subType": "orthography",
+        "prompt": "えきのまえでともだちをまちます。",
+        "targetReading": "まちます",
+        "targetKanji": [
+          "待"
+        ],
+        "options": [
+          "待ちます",
+          "持ちます",
+          "立ちます",
+          "行きます"
+        ],
+        "correctIndex": 0,
+        "explanation": "「待つ（まつ）」means 'to wait'."
+      },
+      {
+        "id": "2012-K-11",
+        "mondai": 2,
+        "subType": "orthography",
+        "prompt": "あたらしいくつをかいました。",
+        "targetReading": "あたらしい",
+        "targetKanji": [
+          "新"
+        ],
+        "options": [
+          "親しい",
+          "新しい",
+          "正しい",
+          "楽しい"
+        ],
+        "correctIndex": 1,
+        "explanation": "「新しい（あたらしい）」means 'new'."
+      },
+      {
+        "id": "2012-K-12",
+        "mondai": 2,
+        "subType": "orthography",
+        "prompt": "きょうはてんきがいいから、せんたくをします。",
+        "targetReading": "てんき",
+        "targetKanji": [
+          "天",
+          "気"
+        ],
+        "options": [
+          "元気",
+          "電気",
+          "天気",
+          "人気"
+        ],
+        "correctIndex": 2,
+        "explanation": "「天気（てんき）」means 'weather'."
+      }
+    ],
+    "vocabulary": [
+      {
+        "id": "2012-V-16",
+        "mondai": 3,
+        "subType": "context",
+        "prompt": "あついですから、まどを（　）ください。",
+        "targetWord": "開けて",
+        "reading": "あけて",
+        "options": [
+          "しめて",
+          "けして",
+          "あけて",
+          "とめて"
+        ],
+        "correctIndex": 2,
+        "explanation": "「窓を開ける（まどをあける）」means 'to open the window'."
+      },
+      {
+        "id": "2012-V-17",
+        "mondai": 3,
+        "subType": "context",
+        "prompt": "このくすりはしょくじの（　）にのんでください。",
+        "targetWord": "あと",
+        "reading": "あと",
+        "options": [
+          "あいだ",
+          "あと",
+          "なか",
+          "うえ"
+        ],
+        "correctIndex": 1,
+        "explanation": "「食事のあと」means 'after a meal'."
+      },
+      {
+        "id": "2012-V-25",
+        "mondai": 4,
+        "subType": "paraphrase",
+        "prompt": "このテストはとてもかんたんでした。",
+        "targetWord": "かんたん",
+        "options": [
+          "やさしかったです",
+          "むずかしかったです",
+          "ながかったです",
+          "みじかかったです"
+        ],
+        "correctIndex": 0,
+        "explanation": "「簡単（かんたん）」is synonymous with「易しい（やさしい）」('easy')."
+      },
+      {
+        "id": "2012-V-30",
+        "mondai": 5,
+        "subType": "usage",
+        "targetWord": "じゅんび",
+        "options": [
+          "あしたのりょこうのじゅんびをします。",
+          "このへやのじゅんびはひろいです。",
+          "きのうのじゅんびはたのしかったです。",
+          "えきのまえでじゅんびをみました。"
+        ],
+        "correctIndex": 0,
+        "explanation": "「準備をする（じゅんびをする）」means 'to prepare / make preparations'."
+      }
+    ],
+    "grammar": [
+      {
+        "id": "2012-G-01",
+        "mondai": 1,
+        "subType": "sentence_grammar",
+        "prompt": "田中さんはピアノをひく（　）ができます。",
+        "grammarPoint": "〜ことができる (ability)",
+        "options": [
+          "の",
+          "もの",
+          "こと",
+          "ところ"
+        ],
+        "correctIndex": 2,
+        "explanation": "Dictionary form +「ことができます」expresses ability ('can play the piano')."
+      },
+      {
+        "id": "2012-G-02",
+        "mondai": 1,
+        "subType": "sentence_grammar",
+        "prompt": "すみませんが、もうすこしゆっくり話して（　）ませんか。",
+        "grammarPoint": "〜ていただけませんか (polite request)",
+        "options": [
+          "あげ",
+          "くれ",
+          "もらい",
+          "いただけ"
+        ],
+        "correctIndex": 3,
+        "explanation": "「〜ていただけませんか」is a polite way to ask someone to do something for you."
+      },
+      {
+        "id": "2012-G-16",
+        "mondai": 2,
+        "subType": "composition_scramble",
+        "sentencePrefix": "日本へ来てから、",
+        "slots": [
+          "___",
+          "___",
+          "★",
+          "___"
+        ],
+        "sentenceSuffix": "なりました。",
+        "options": [
+          "が",
+          "ように",
+          "日本語",
+          "話せる"
+        ],
+        "correctOrderIndices": [
+          2,
+          0,
+          3,
+          1
+        ],
+        "starCorrectIndex": 3,
+        "fullSentence": "日本へ来てから、 日本語 が 話せる ように なりました。",
+        "grammarPoint": "〜ようになる (change in ability/state)",
+        "explanation": "日本語(3) → が(1) → 話せる(4) → ように(2)."
+      }
+    ],
+    "reading": [
+      {
+        "id": "2012-R-01",
+        "mondai": 4,
+        "subType": "short_passage",
+        "contextNote": "教室のドアにこのお知らせがはってあります。",
+        "passage": "学生のみなさんへ\n来週の月曜日（10月15日）の「日本語会話」の授業は、先生が病気のため休みになります。\nそのかわりに、10月19日（金曜日）の午後3時から203教室で授業をします。\nまちがえないように来てください。",
+        "questions": [
+          {
+            "id": "2012-R-01-Q1",
+            "prompt": "「日本語会話」の授業はいつありますか。",
+            "options": [
+              "10月15日の午後3時から",
+              "10月15日の午前中",
+              "10月19日の午後3時から",
+              "10月19日の午前中"
+            ],
+            "correctIndex": 2,
+            "explanation": "Monday Oct 15 is canceled; the makeup class is on Friday Oct 19 at 3:00 PM."
+          }
+        ]
+      }
+    ]
+  }
+}

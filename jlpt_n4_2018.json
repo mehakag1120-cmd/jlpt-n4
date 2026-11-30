@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "title": "JLPT N4 Past Paper - 2018",
+    "paperId": "2018",
+    "yearLabel": "2018年",
+    "targetExam": "JLPT N4",
+    "generatedOn": "2026-11-30",
+    "schemaVersion": "1.0"
+  },
+  "sections": {
+    "kanji": [
+      {
+        "id": "2018-K-01",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "この映画はとても面白かったです。",
+        "targetWord": "映画",
+        "targetKanji": [
+          "映",
+          "画"
+        ],
+        "options": [
+          "えいが",
+          "えいか",
+          "えが",
+          "えか"
+        ],
+        "correctIndex": 0,
+        "explanation": "「映画（えいが）」means 'movie / film'."
+      },
+      {
+        "id": "2018-K-02",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "夏休みに家族と旅行に行きます。",
+        "targetWord": "旅行",
+        "targetKanji": [
+          "旅",
+          "行"
+        ],
+        "options": [
+          "りょこう",
+          "りょうこう",
+          "りょごう",
+          "りょうごう"
+        ],
+        "correctIndex": 0,
+        "explanation": "「旅行（りょこう）」means 'travel / trip'."
+      },
+      {
+        "id": "2018-K-03",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "教室の電気を消してください。",
+        "targetWord": "教室",
+        "targetKanji": [
+          "教",
+          "室"
+        ],
+        "options": [
+          "きょうしつ",
+          "きょしつ",
+          "きょうじつ",
+          "きょじつ"
+        ],
+        "correctIndex": 0,
+        "explanation": "「教室（きょうしつ）」means 'classroom'."
+      },
+      {
+        "id": "2018-K-10",
+        "mondai": 2,
+        "subType": "orthography",
+        "prompt": "きのうはあめがふりました。",
+        "targetReading": "あめ",
+        "targetKanji": [
+          "雨"
+        ],
+        "options": [
+          "雪",
+          "雲",
+          "雨",
+          "電"
+        ],
+        "correctIndex": 2,
+        "explanation": "「雨（あめ）」means 'rain'."
+      },
+      {
+        "id": "2018-K-11",
+        "mondai": 2,
+        "subType": "orthography",
+        "prompt": "えきのまえでバスにおります。",
+        "targetReading": "おります",
+        "targetKanji": [
+          "降"
+        ],
+        "options": [
+          "降ります",
+          "乗ります",
+          "登ります",
+          "帰ります"
+        ],
+        "correctIndex": 0,
+        "explanation": "「降りる（おりる）」means 'to get off (a bus/train)'."
+      }
+    ],
+    "vocabulary": [
+      {
+        "id": "2018-V-16",
+        "mondai": 3,
+        "subType": "context",
+        "prompt": "このテストは（　）がむずかしいです。",
+        "targetWord": "問題",
+        "reading": "もんだい",
+        "options": [
+          "もんだい",
+          "しつもん",
+          "へんじ",
+          "いみ"
+        ],
+        "correctIndex": 0,
+        "explanation": "「問題（もんだい）」means 'test question / problem'."
+      },
+      {
+        "id": "2018-V-25",
+        "mondai": 4,
+        "subType": "paraphrase",
+        "prompt": "わたしのへやはせまいです。",
+        "targetWord": "せまい",
+        "options": [
+          "ひろくないです",
+          "あかるくないです",
+          "あたらしくないです",
+          "しずかではないです"
+        ],
+        "correctIndex": 0,
+        "explanation": "「狭い（せまい）」means 'narrow / small', equivalent to「広くないです」('not spacious')."
+      },
+      {
+        "id": "2018-V-30",
+        "mondai": 5,
+        "subType": "usage",
+        "targetWord": "おぼえる",
+        "options": [
+          "あたらしいかんじをたくさんおぼえました。",
+          "きのうのえいがはとてもおぼえました。",
+          "あしたははやくおぼえて、がっこうへいきます。",
+          "このケーキはあまくておぼえました。"
+        ],
+        "correctIndex": 0,
+        "explanation": "「漢字を覚える（かんじをおぼえる）」means 'to memorize / learn kanji'."
+      }
+    ],
+    "grammar": [
+      {
+        "id": "2018-G-01",
+        "mondai": 1,
+        "subType": "sentence_grammar",
+        "prompt": "きのうはつかれていたので、テレビを（　）ねました。",
+        "grammarPoint": "〜ないで (without doing)",
+        "options": [
+          "見ないで",
+          "見なくて",
+          "見ない",
+          "見ずに"
+        ],
+        "correctIndex": 0,
+        "explanation": "「V-ないで」means 'without doing V' ('went to sleep without watching TV')."
+      },
+      {
+        "id": "2018-G-16",
+        "mondai": 2,
+        "subType": "composition_scramble",
+        "sentencePrefix": "このくつしたは",
+        "slots": [
+          "___",
+          "___",
+          "★",
+          "___"
+        ],
+        "sentenceSuffix": "はきやすいです。",
+        "options": [
+          "くて",
+          "かる",
+          "やわらか",
+          "くて"
+        ],
+        "correctOrderIndices": [
+          2,
+          0,
+          1,
+          3
+        ],
+        "starCorrectIndex": 1,
+        "fullSentence": "このくつしたは やわらか くて かる くて はきやすいです。",
+        "grammarPoint": "い-adjective + くて (listing qualities)",
+        "explanation": "やわらか(3) → くて(1) → かる(2) → くて(4)."
+      }
+    ],
+    "reading": [
+      {
+        "id": "2018-R-01",
+        "mondai": 4,
+        "subType": "short_passage",
+        "contextNote": "図書館のいりぐちにお知らせがあります。",
+        "passage": "図書館を利用するみなさんへ\n来週の火曜日（5月8日）は、本の整理をするため、図書館は休みです。\n本を返したい人は、いりぐちの横にある「返却ポスト」に入れてください。\nCDやDVDはポストに入れないで、5月9日（水曜日）以降にカウンターへ返してください。",
+        "questions": [
+          {
+            "id": "2018-R-01-Q1",
+            "prompt": "5月8日に図書館のCDを返したい人はどうしなければなりませんか。",
+            "options": [
+              "いりぐちの横のポストに入れます。",
+              "5月9日以後にカウンターへ返します。",
+              "5月8日にカウンターへ返します。",
+              "図書館の前の箱に入れます。"
+            ],
+            "correctIndex": 1,
+            "explanation": "CDs/DVDs cannot be put in the return slot and must be returned at the counter on or after May 9."
+          }
+        ]
+      }
+    ]
+  }
+}

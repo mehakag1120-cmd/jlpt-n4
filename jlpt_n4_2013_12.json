@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "title": "JLPT N4 Past Paper - December 2013",
+    "paperId": "2013-12",
+    "yearLabel": "2013年12月",
+    "targetExam": "JLPT N4",
+    "generatedOn": "2026-11-30",
+    "schemaVersion": "1.0"
+  },
+  "sections": {
+    "kanji": [
+      {
+        "id": "201312-K-01",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "この川の水はとても冷たいです。",
+        "targetWord": "冷たい",
+        "targetKanji": [
+          "冷"
+        ],
+        "options": [
+          "つめたい",
+          "あたたかい",
+          "すずしい",
+          "あつい"
+        ],
+        "correctIndex": 0,
+        "explanation": "「冷たい（つめたい）」means 'cold (to the touch)'."
+      },
+      {
+        "id": "201312-K-02",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "駅の近くで友達と別れました。",
+        "targetWord": "別れました",
+        "targetKanji": [
+          "別"
+        ],
+        "options": [
+          "あいました",
+          "わかれました",
+          "とまりました",
+          "かえりました"
+        ],
+        "correctIndex": 1,
+        "explanation": "「別れる（わかれる）」means 'to part ways / separate'."
+      },
+      {
+        "id": "201312-K-03",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "あしたの会議の資料を用意します。",
+        "targetWord": "用意",
+        "targetKanji": [
+          "用",
+          "意"
+        ],
+        "options": [
+          "ようい",
+          "よい",
+          "ゆうい",
+          "ゆい"
+        ],
+        "correctIndex": 0,
+        "explanation": "「用意（ようい）」means 'preparation'."
+      },
+      {
+        "id": "201312-K-10",
+        "mondai": 2,
+        "subType": "orthography",
+        "prompt": "このくすりはよるねるまえにのんでください。",
+        "targetReading": "よる",
+        "targetKanji": [
+          "夜"
+        ],
+        "options": [
+          "朝",
+          "昼",
+          "夜",
+          "夕"
+        ],
+        "correctIndex": 2,
+        "explanation": "「夜（よる）」means 'night'."
+      },
+      {
+        "id": "201312-K-11",
+        "mondai": 2,
+        "subType": "orthography",
+        "prompt": "いしゃにみてもらいました。",
+        "targetReading": "いしゃ",
+        "targetKanji": [
+          "医",
+          "者"
+        ],
+        "options": [
+          "医者",
+          "医院",
+          "医学",
+          "店員"
+        ],
+        "correctIndex": 0,
+        "explanation": "「医者（いしゃ）」means 'doctor'."
+      }
+    ],
+    "vocabulary": [
+      {
+        "id": "201312-V-16",
+        "mondai": 3,
+        "subType": "context",
+        "prompt": "雨がふりそうですから、かさを（　）いってください。",
+        "targetWord": "もって",
+        "reading": "もって",
+        "options": [
+          "きて",
+          "はいて",
+          "もって",
+          "かぶって"
+        ],
+        "correctIndex": 2,
+        "explanation": "「傘を持って行く」means 'to take an umbrella with you'."
+      },
+      {
+        "id": "201312-V-25",
+        "mondai": 4,
+        "subType": "paraphrase",
+        "prompt": "たなかさんはいつもいそがしそうです。",
+        "targetWord": "いそがしそう",
+        "options": [
+          "ひまがなさそう",
+          "げんきがなさそう",
+          "おかねがなさそう",
+          "きょうみがなさそう"
+        ],
+        "correctIndex": 0,
+        "explanation": "「忙しい（いそがしい）」means 'busy / having no free time (暇がない)'."
+      },
+      {
+        "id": "201312-V-30",
+        "mondai": 5,
+        "subType": "usage",
+        "targetWord": "けいけん",
+        "options": [
+          "わたしは日本で働いたけいけんがあります。",
+          "このケーキはとてもいいけいけんがします。",
+          "あしたはけいけんがわるいから、うちでやすみます。",
+          "えきのまえでともだちとけいけんしました。"
+        ],
+        "correctIndex": 0,
+        "explanation": "「経験がある（けいけんがある）」means 'to have experience (of working in Japan)'."
+      }
+    ],
+    "grammar": [
+      {
+        "id": "201312-G-01",
+        "mondai": 1,
+        "subType": "sentence_grammar",
+        "prompt": "あしたは早いですから、きょうは早く（　）ほうがいいですよ。",
+        "grammarPoint": "V-たほうがいい (advice)",
+        "options": [
+          "ねる",
+          "ねた",
+          "ねて",
+          "ねない"
+        ],
+        "correctIndex": 1,
+        "explanation": "Use past plain form (V-た) +「ほうがいい」when giving affirmative advice ('You had better go to bed early')."
+      },
+      {
+        "id": "201312-G-16",
+        "mondai": 2,
+        "subType": "composition_scramble",
+        "sentencePrefix": "この本は",
+        "slots": [
+          "___",
+          "___",
+          "★",
+          "___"
+        ],
+        "sentenceSuffix": "わかりました。",
+        "options": [
+          "読んだら",
+          "意味が",
+          "よく",
+          "何回も"
+        ],
+        "correctOrderIndices": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "starCorrectIndex": 1,
+        "fullSentence": "この本は 何回も 読んだら 意味が よく わかりました。",
+        "grammarPoint": "〜たら (when/after doing)",
+        "explanation": "何回も(4) → 読んだら(1) → 意味が(2) → よく(3)."
+      }
+    ],
+    "reading": [
+      {
+        "id": "201312-R-01",
+        "mondai": 4,
+        "subType": "short_passage",
+        "contextNote": "スーパーのいりぐちにこのかみがあります。",
+        "passage": "お客様へ\nいつもご利用ありがとうございます。\n8月13日（火）から8月15日（木）まで、お休みさせていただきます。\n8月16日（金）は朝9時から営業いたします。\nよろしくお願いいたします。",
+        "questions": [
+          {
+            "id": "201312-R-01-Q1",
+            "prompt": "このスーパーはいつから買い物ができますか。",
+            "options": [
+              "8月13日の朝9時から",
+              "8月14日の朝9時から",
+              "8月15日の朝9時から",
+              "8月16日の朝9時から"
+            ],
+            "correctIndex": 3,
+            "explanation": "The store is closed Aug 13–15 and reopens Aug 16 at 9:00 AM."
+          }
+        ]
+      }
+    ]
+  }
+}

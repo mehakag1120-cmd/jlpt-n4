@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lastresort — JLPT N4 Editorial Mastery Platform</title>
+
+  <!-- Google Fonts: Editorial Contrast & Crisp Japanese Glyphs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Preload JLPT N4 Dataset, Past Papers & Tokenizer -->
+  <script src="data.js" charset="UTF-8"></script>
+  <script src="past_papers.js" charset="UTF-8"></script>
+  <script src="tokenizer.js" charset="UTF-8"></script>
+</head>
+<body>
+
+  <!-- Custom Animated Cursor Follower -->
+  <div id="custom-cursor-follower" class="custom-cursor-follower" aria-hidden="true"></div>
+
+  <!-- Faint Ukiyo-e Wave Line-Art Texture Backdrop -->
+  <div class="ukiyo-e-backdrop" aria-hidden="true"></div>
+
+  <!-- ====================================================================
+       PERSISTENT MINIMALIST CHROME
+       ==================================================================== -->
+  <header class="site-chrome">
+    <!-- Top-Left Brand Box -->
+    <div class="brand-box">
+      <a href="#home" class="brand-badge" id="brand-home-link" title="Return to Editorial Landing">
+        <svg class="brand-crest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 2C12 7 7 12 2 12C7 12 12 17 12 22C12 17 17 12 22 12C17 12 12 7 12 2Z"/>
+        </svg>
+        <span class="brand-name">lastresort</span>
+        <span class="brand-divider">|</span>
+        <span class="brand-subtext">JLPT N4 — DEC 06, 2026</span>
+      </a>
+      <div class="brand-countdown" id="brand-countdown-days">
+        <strong id="countdown-days-val">7</strong><span class="countdown-label"> DAYS REMAINING</span>
+      </div>
+    </div>
+
+    <!-- Top-Right Navigation & Actions -->
+    <div class="chrome-right">
+      <nav class="nav-pill-group" aria-label="Core Navigation">
+        <button class="nav-pill-btn active" data-view="home">HOME</button>
+        <button class="nav-pill-btn" data-view="quiz">QUIZ</button>
+        <button class="nav-pill-btn" data-view="pastpapers">EXAM PYQ</button>
+        <button class="nav-pill-btn" data-view="library">LIBRARY</button>
+      </nav>
+
+      <!-- Theme Toggle Button -->
+      <button id="btn-theme-toggle" class="chrome-icon-btn" title="Toggle Polarity (Light / Dark)" aria-label="Toggle Theme">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="5"/>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+      </button>
+
+      <!-- Minimal Settings Drawer Trigger -->
+      <button id="btn-open-settings" class="chrome-icon-btn" title="Audio Speed & JSON Data Backup" aria-label="Settings & Data">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Right-Edge Vertical Docked Tab (Mastery % & Quick Jump to Quiz) -->
+  <button id="docked-quiz-jump" class="docked-quick-tab" title="Quick Jump to Quiz Engine">
+    <span>MASTERY</span>
+    <span class="mastery-pill-val" id="docked-mastery-val">0%</span>
+    <span>• DRILL</span>
+  </button>
+
+  <!-- ====================================================================
+       CORE APP MAIN CONTAINER
+       ==================================================================== -->
+  <main id="app-main">
+
+    <!-- ==================================================================
+         VIEW 1: HOME (EDITORIAL LANDING & AFFIRMATION EXPERIENCE)
+         ================================================================== -->
+    <section id="view-home" class="view-pane active">
+      <div class="home-container">
+        
+        <!-- Interactive Liquid Canvas Backdrop -->
+        <canvas id="liquid-canvas"></canvas>
+
+        <!-- Top Hero Section (Washi / Baby Pink Light Canvas) -->
+        <div class="home-hero-section">
+          <div class="hero-meta-label">
+            LASTRESORT • SANCTUARY FOR JAPANESE MASTERY
+          </div>
+          <h1 class="hero-display-title">
+            JLPT N4 <span class="serif-italic">mastery</span> — DECEMBER 6, 2026
+          </h1>
+          <p class="hero-lead-text">
+            A distraction-free, focused study space engineered specifically to conquer the JLPT N4 exam. Combining an adaptive weakness engine with natural audio synthesis and grounded discipline.
+          </p>
+          <div class="hero-cta-row">
+            <button class="editorial-cta-btn" id="hero-btn-begin">
+              <span>BEGIN FOCUSED SESSION</span>
+              <svg viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <div class="hero-status-stat">
+              <span id="hero-archive-stat">273 KANJI • 150 VOCABULARY • SETS A, B & C</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="architectural-grid-divider"></div>
+
+        <!-- Scroll-Driven Polarity & Affirmations Section (Transitions into Sumi Black) -->
+        <div class="home-polarity-section" id="polarity-scroll-anchor">
+          <div class="polarity-inner">
+            <div class="polarity-tagline">MINDSET & RETENTION</div>
+            <h2 class="polarity-heading">
+              EVERY KANJI REMEMBERED IS A STEP CLOSER — <span class="serif-accent">December 6, 2026 is yours.</span>
+            </h2>
+            <p style="font-size:1.05rem;line-height:1.7;max-width:760px;color:var(--color-dark-muted);">
+              Doubt disappears when steady practice takes its place. This platform actively tracks your error frequency, pulling challenging kanji back into view until recall becomes instinctual.
+            </p>
+
+            <!-- Continuous Horizontal Affirmation Marquee -->
+            <div class="affirmation-marquee-wrap" aria-hidden="true">
+              <div class="affirmation-marquee">
+                <div class="marquee-item">
+                  <span class="japanese-kanji-glyph">合格</span>
+                  <span>STEADY DISCIPLINE BEATS EXAM-DAY DOUBT</span>
+                  <span class="sep-mark"></span>
+                </div>
+                <div class="marquee-item">
+                  <span class="japanese-kanji-glyph">一歩</span>
+                  <span>YOU ALREADY KNOW MORE THAN YESTERDAY</span>
+                  <span class="sep-mark"></span>
+                </div>
+                <div class="marquee-item">
+                  <span class="japanese-kanji-glyph">継続</span>
+                  <span>YOU CAN MAKE IT THROUGH THIS JLPT</span>
+                  <span class="sep-mark"></span>
+                </div>
+                <div class="marquee-item">
+                  <span class="japanese-kanji-glyph">信念</span>
+                  <span>DECEMBER 6, 2026 IS YOUR VICTORY</span>
+                  <span class="sep-mark"></span>
+                </div>
+                <!-- Duplicate for seamless 60fps loop -->
+                <div class="marquee-item">
+                  <span class="japanese-kanji-glyph">合格</span>
+                  <span>STEADY DISCIPLINE BEATS EXAM-DAY DOUBT</span>
+                  <span class="sep-mark"></span>
+                </div>
+                <div class="marquee-item">
+                  <span class="japanese-kanji-glyph">一歩</span>
+                  <span>YOU ALREADY KNOW MORE THAN YESTERDAY</span>
+                  <span class="sep-mark"></span>
+                </div>
+                <div class="marquee-item">
+                  <span class="japanese-kanji-glyph">継続</span>
+                  <span>YOU CAN MAKE IT THROUGH THIS JLPT</span>
+                  <span class="sep-mark"></span>
+                </div>
+                <div class="marquee-item">
+                  <span class="japanese-kanji-glyph">信念</span>
+                  <span>DECEMBER 6, 2026 IS YOUR VICTORY</span>
+                  <span class="sep-mark"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Affirmation Cards Architectural Grid -->
+            <div class="affirmation-grid">
+              <div class="affirmation-card">
+                <div class="affirmation-number">PRINCIPLE 01</div>
+                <div class="affirmation-card-quote">"Precision over panic."</div>
+                <div class="affirmation-card-sub">
+                  Targeted quizzes isolate tricky okurigana and homophone readings so you walk into test day with unwavering confidence.
+                </div>
+              </div>
+              <div class="affirmation-card">
+                <div class="affirmation-number">PRINCIPLE 02</div>
+                <div class="affirmation-card-quote">"Weakness is just unvisited territory."</div>
+                <div class="affirmation-card-sub">
+                  Our error-frequency weighting automatically surfaces kanji you missed, transforming lapses into permanent retention.
+                </div>
+              </div>
+              <div class="affirmation-card">
+                <div class="affirmation-number">PRINCIPLE 03</div>
+                <div class="affirmation-card-quote">"Auditory memory cements character form."</div>
+                <div class="affirmation-card-sub">
+                  Every question pairs with instant Japanese speech synthesis for On'yomi and Kun'yomi readings on both correct and incorrect trials.
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:50px;text-align:center;">
+              <button class="editorial-cta-btn" onclick="document.querySelector('[data-view=\'quiz\']').click()">
+                <span>LAUNCH ADAPTIVE QUIZ NOW</span>
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 2: QUIZ (ADAPTIVE ENGINE & MULTI-MODE CHECKBOX BUILDER)
+         ================================================================== -->
+    <section id="view-quiz" class="view-pane">
+      <div class="quiz-view-wrap">
+        
+        <!-- Pre-Quiz / Live Scope & Multi-Mode Checkbox Configuration Panel -->
+        <div class="quiz-top-controls">
+          <!-- Quiz Practice Mode Switcher (All vs Weakness Sanctuary) -->
+          <div class="quiz-focus-mode-selector">
+            <button class="focus-mode-pill-btn active" id="btn-quiz-mode-all">
+              <span>ALL PRACTICE</span>
+              <span class="pill-count-sub" id="quiz-count-all">273</span>
+            </button>
+            <button class="focus-mode-pill-btn" id="btn-quiz-mode-weak">
+              <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              <span>WEAKNESS SANCTUARY (FORGOTTEN KANJIS)</span>
+              <span class="pill-count-sub pill-weak-count" id="quiz-count-weak">0</span>
+            </button>
+          </div>
+
+          <div class="config-section-title">
+            <span>QUESTION TYPES & DRILL SCOPE</span>
+            <span style="font-size:0.7rem;color:var(--text-muted);">ACTIVE COMBINATIONS BLEND IN REAL TIME</span>
+          </div>
+
+          <!-- Tactile Checkbox Configuration Panel -->
+          <div class="checkbox-modes-grid">
+            <!-- Mode 1: On'yomi & Kun'yomi Readings -->
+            <label class="custom-checkbox-label">
+              <input type="checkbox" id="mode-chk-readings" checked data-mode="readings">
+              <span class="custom-checkbox-box">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 6L9 17l-5-5"/>
+                </svg>
+              </span>
+              <div class="checkbox-text-content">
+                <span class="checkbox-primary-title">On'yomi & Kun'yomi Readings</span>
+                <span class="checkbox-sub-desc">Test reading recognition in Hiragana & Katakana</span>
+              </div>
+            </label>
+
+            <!-- Mode 2: English Meanings -->
+            <label class="custom-checkbox-label">
+              <input type="checkbox" id="mode-chk-meanings" checked data-mode="meanings">
+              <span class="custom-checkbox-box">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 6L9 17l-5-5"/>
+                </svg>
+              </span>
+              <div class="checkbox-text-content">
+                <span class="checkbox-primary-title">English Meanings</span>
+                <span class="checkbox-sub-desc">Kanji to English & reverse English to Kanji recall</span>
+              </div>
+            </label>
+
+            <!-- Mode 3: Word Fill-in-the-Blank -->
+            <label class="custom-checkbox-label">
+              <input type="checkbox" id="mode-chk-fillblank" checked data-mode="fillblank">
+              <span class="custom-checkbox-box">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 6L9 17l-5-5"/>
+                </svg>
+              </span>
+              <div class="checkbox-text-content">
+                <span class="checkbox-primary-title">Word Fill-in-the-Blank</span>
+                <span class="checkbox-sub-desc">Compound word & okurigana completion</span>
+              </div>
+            </label>
+
+            <!-- Mode 4: Sentence Contextual Questions -->
+            <label class="custom-checkbox-label">
+              <input type="checkbox" id="mode-chk-sentence" checked data-mode="sentence">
+              <span class="custom-checkbox-box">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 6L9 17l-5-5"/>
+                </svg>
+              </span>
+              <div class="checkbox-text-content">
+                <span class="checkbox-primary-title">Sentence Contextual Questions</span>
+                <span class="checkbox-sub-desc">Natural N4 sentences with contextual target blank</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Set Filter Bar -->
+          <div class="quiz-scope-row">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.08em;color:var(--text-secondary);text-transform:uppercase;">DATASET SCOPE:</span>
+              <div class="set-filter-pills">
+                <button class="set-filter-btn active" data-quiz-set="ALL">All Sets (273 Kanji)</button>
+                <button class="set-filter-btn" data-quiz-set="A">Set A (N5 • 86)</button>
+                <button class="set-filter-btn" data-quiz-set="B">Set B (N4 • 145)</button>
+                <button class="set-filter-btn" data-quiz-set="C">Set C (Priority • 42)</button>
+              </div>
+            </div>
+
+            <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);" id="quiz-pool-indicator">
+              POOL: 273 ELIGIBLE TARGETS
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Adaptive Quiz Arena -->
+        <div id="quiz-arena-root" class="quiz-arena-container">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <!-- Keyboard Shortcuts Hint Footer -->
+        <div class="quiz-footer-shortcuts">
+          <span><kbd class="shortcut-kbd">1</kbd>–<kbd class="shortcut-kbd">4</kbd> Select Answer Choice</span>
+          <span><kbd class="shortcut-kbd">R</kbd> Replay Audio</span>
+          <span><kbd class="shortcut-kbd">Space</kbd> / <kbd class="shortcut-kbd">Enter</kbd> Next Question</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW: EXAM PYQ (AUTHENTIC JLPT N4 PAST-PAPER PRACTICE 2010–2021)
+         ================================================================== -->
+    <section id="view-pastpapers" class="view-pane">
+      <div class="pyq-view-wrap">
+        
+        <!-- PYQ Header Bar -->
+        <div class="pyq-header-bar">
+          <div class="pyq-title-row">
+            <div>
+              <span class="pyq-editorial-label">AUTHENTIC EXAM REPOSITORY</span>
+              <h2 class="pyq-display-title">
+                PAST PAPERS <span class="serif-sub">2010–2021 Practice Engine</span>
+              </h2>
+            </div>
+            <div class="pyq-count-indicator" id="pyq-total-counter">
+              LOADING ITEMS...
+            </div>
+          </div>
+
+          <!-- Primary Sub-mode Tabs: Kanji, Grammar, Reading -->
+          <div class="pyq-submode-pills" role="tablist" aria-label="PYQ Sections">
+            <button class="pyq-submode-btn active" data-pyq-section="kanji" role="tab" aria-selected="true">
+              <span class="pyq-tab-num">01</span> KANJI (問題 1・2)
+            </button>
+            <button class="pyq-submode-btn" data-pyq-section="grammar" role="tab" aria-selected="false">
+              <span class="pyq-tab-num">02</span> GRAMMAR (問題 1・2)
+            </button>
+            <button class="pyq-submode-btn" data-pyq-section="reading" role="tab" aria-selected="false">
+              <span class="pyq-tab-num">03</span> READING (読解 問題 3–6)
+            </button>
+          </div>
+
+          <!-- Controls & Filters Strip -->
+          <div class="pyq-controls-strip">
+            <!-- Paper Session Selector -->
+            <div class="pyq-control-item">
+              <label for="pyq-paper-select" class="pyq-control-label">EXAM SESSION</label>
+              <select id="pyq-paper-select" class="pyq-select" aria-label="Filter by Exam Paper">
+                <option value="ALL">All Papers (7 Sessions)</option>
+                <option value="2010-2011">2010–2011 Official Sample</option>
+                <option value="2012">2012 Official Exam</option>
+                <option value="2013-07">2013-07 Exam</option>
+                <option value="2013-12">2013-12 Exam</option>
+                <option value="2014-07">2014-07 Exam</option>
+                <option value="2018">2018 Official Exam</option>
+                <option value="2021-12">2021-12 Exam</option>
+              </select>
+            </div>
+
+            <!-- Kanji SubType Selector (Visible when Kanji section active) -->
+            <div class="pyq-control-item" id="pyq-kanji-type-group">
+              <label for="pyq-kanji-type-select" class="pyq-control-label">TASK TYPE</label>
+              <select id="pyq-kanji-type-select" class="pyq-select" aria-label="Kanji Task Type">
+                <option value="ALL">All Kanji Tasks</option>
+                <option value="kanji_reading">問題 1: Kanji Readings (読み)</option>
+                <option value="orthography">問題 2: Kanji Orthography (表記)</option>
+              </select>
+            </div>
+
+            <!-- Grammar SubType Selector (Visible when Grammar section active) -->
+            <div class="pyq-control-item" id="pyq-grammar-type-group" style="display:none;">
+              <label for="pyq-grammar-type-select" class="pyq-control-label">GRAMMAR TYPE</label>
+              <select id="pyq-grammar-type-select" class="pyq-select" aria-label="Grammar Task Type">
+                <option value="ALL">All Grammar Tasks</option>
+                <option value="sentence_grammar">問題 1: Fill-in-the-Blank (文法形式)</option>
+                <option value="composition_scramble">問題 2: ★ Star Ordering (文の組み立て)</option>
+              </select>
+            </div>
+
+            <!-- Reading SubType Selector (Visible when Reading section active) -->
+            <div class="pyq-control-item" id="pyq-reading-type-group" style="display:none;">
+              <label for="pyq-reading-type-select" class="pyq-control-label">PASSAGE TYPE</label>
+              <select id="pyq-reading-type-select" class="pyq-select" aria-label="Reading Passage Type">
+                <option value="ALL">All Passages (全読解)</option>
+                <option value="short_passage">問題 4: Short Passages (短文)</option>
+                <option value="medium_passage">問題 5: Medium Passages (中文)</option>
+                <option value="cloze_passage">問題 3: Cloze Passages (文章の文法)</option>
+                <option value="info_retrieval">問題 6: Info Retrieval (情報検索)</option>
+              </select>
+            </div>
+
+            <!-- Furigana Toggle Switch (Visible in Reading mode) -->
+            <div class="pyq-control-item pyq-furigana-item" id="pyq-furigana-group" style="display:none;">
+              <label class="pyq-control-label">FURIGANA (RUBY)</label>
+              <button id="btn-toggle-furigana" class="btn-furigana-switch active" type="button" aria-pressed="true" title="Toggle Ruby Reading Display">
+                <span class="switch-bullet"></span>
+                <span class="switch-label">RUBY ON</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic PYQ Arena Host -->
+        <div id="pyq-arena-root" class="pyq-arena-root">
+          <!-- Injected dynamically by app.js -->
+        </div>
+
+        <!-- Shortcuts / Helper Legend -->
+        <div class="pyq-footer-shortcuts" id="pyq-footer-shortcuts">
+          <span><kbd class="shortcut-kbd">1</kbd>–<kbd class="shortcut-kbd">4</kbd> Select Answer Choice</span>
+          <span><kbd class="shortcut-kbd">R</kbd> Pronounce Audio</span>
+          <span><kbd class="shortcut-kbd">Space</kbd> / <kbd class="shortcut-kbd">Enter</kbd> Next Question</span>
+          <span class="desktop-only">• Click any word in passages for definition & audio</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW 3: LIBRARY (COMPLETE ARCHIVE & INTERACTIVE TILE INSPECTION)
+         ================================================================== -->
+    <section id="view-library" class="view-pane">
+      <div class="library-view-wrap">
+        
+        <!-- Library Header & Filters -->
+        <div class="library-header-bar">
+          <div class="library-title-row">
+            <h2 class="library-display-title">
+              ARCHIVE <span class="serif-sub">Complete Kanji & Vocabulary Registry</span>
+            </h2>
+            <div class="library-count-indicator" id="library-entry-count">
+              SHOWING 273 KANJI
+            </div>
+          </div>
+
+          <div class="library-controls-grid">
+            <!-- Search Box -->
+            <div class="library-search-wrapper">
+              <svg class="library-search-icon" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="library-search-input" class="library-search-input" placeholder="Search by Kanji (日), Kana (ひ), Romaji (nichi), or English (day)...">
+            </div>
+
+            <!-- Content Type Toggle (Kanji / Vocab) -->
+            <div class="library-tab-toggle">
+              <button class="library-tab-btn active" data-lib-type="kanji">KANJI (273)</button>
+              <button class="library-tab-btn" data-lib-type="vocab">VOCAB (150)</button>
+            </div>
+
+            <!-- Set Filter -->
+            <div class="library-filter-group">
+              <select id="library-set-select" class="library-select" aria-label="Filter by Set">
+                <option value="ALL">All Sets</option>
+                <option value="A">Set A (N5 Foundational)</option>
+                <option value="B">Set B (N4 Core)</option>
+                <option value="C">Set C (High Priority)</option>
+              </select>
+            </div>
+
+            <!-- Mastery / Weakness Status Filter -->
+            <div class="library-filter-group">
+              <select id="library-status-select" class="library-select" aria-label="Filter by Status">
+                <option value="ALL">All Statuses</option>
+                <option value="WEAK">Frequently Missed</option>
+                <option value="MASTERED">Mastered</option>
+                <option value="LEARNING">In Progress</option>
+                <option value="UNSEEN">Unseen</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architectural Minimal-Tiled Grid -->
+        <div id="library-tiles-grid" class="kanji-tiles-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       INTERACTIVE TILE INSPECTION DRAWER / MODAL
+       ==================================================================== -->
+  <div id="tile-inspection-modal" class="modal-backdrop-layer" aria-hidden="true">
+    <div class="modal-drawer-card" role="dialog" aria-modal="true">
+      <button class="modal-close-trigger" id="modal-close-btn" aria-label="Close Modal">
+        <svg viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <div id="modal-inner-content">
+        <!-- Injected dynamically on tile click -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MUSCLE MEMORY & PHYSICAL PRACTICE INTERVENTION MODAL
+       Triggered when an item reaches error threshold (>= 2 misses)
+       ==================================================================== -->
+  <div id="intervention-modal" class="modal-backdrop-layer" aria-hidden="true">
+    <div class="modal-drawer-card intervention-card" role="dialog" aria-modal="true">
+      <button class="modal-close-trigger" id="intervention-close-btn" aria-label="Dismiss Modal">
+        <svg viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <div id="intervention-inner-content">
+        <!-- Injected dynamically on weakness threshold -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       SETTINGS & PERSISTENCE DRAWER (SLIDE-OVER PANEL)
+       ==================================================================== -->
+  <div id="settings-drawer" class="settings-drawer-layer" aria-hidden="true">
+    <div class="settings-drawer-panel" role="dialog" aria-label="Settings and Data Panel">
+      <div class="settings-header-row">
+        <h3 class="settings-panel-title">SYSTEM & DATA</h3>
+        <button class="modal-close-trigger" id="settings-close-btn" aria-label="Close Settings">
+          <svg viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Audio Speed Slider -->
+      <div class="settings-item-block">
+        <div class="settings-label-title">JAPANESE SPEECH SYNTHESIS</div>
+        <p class="settings-desc-text">
+          Control the pronunciation speed for native Japanese audio playback of characters, readings, and example sentences.
+        </p>
+        <div class="audio-slider-wrap">
+          <input type="range" id="setting-tts-speed" class="minimal-range-slider" min="0.6" max="1.3" step="0.05" value="0.95">
+          <span style="font-family:var(--font-mono);font-size:0.8rem;font-weight:700;" id="setting-tts-speed-val">0.95x</span>
+        </div>
+      </div>
+
+      <!-- Muscle Memory Intervention Threshold -->
+      <div class="settings-item-block">
+        <div class="settings-label-title">INTERVENTION THRESHOLD</div>
+        <p class="settings-desc-text">
+          Automatically prompt deep flashcard teaching and physical pen-and-paper writing after an item is missed this many times:
+        </p>
+        <div class="threshold-pill-group">
+          <button class="threshold-pill-btn active" data-threshold="2">2 MISSES (RECOMMENDED)</button>
+          <button class="threshold-pill-btn" data-threshold="3">3 MISSES</button>
+        </div>
+      </div>
+
+      <!-- JSON Persistence & Backup -->
+      <div class="settings-item-block">
+        <div class="settings-label-title">DATA PERSISTENCE & BACKUP</div>
+        <p class="settings-desc-text">
+          Progress and error-frequency metrics are continuously synchronized to <code>localStorage</code>. Export your study archive to keep backups or migrate between devices.
+        </p>
+        <div class="settings-action-row">
+          <button id="btn-export-backup" class="btn-drawer-action">EXPORT JSON</button>
+          <button id="btn-trigger-import" class="btn-drawer-action">IMPORT JSON</button>
+          <input type="file" id="input-import-backup" accept=".json" style="display:none;">
+          <button id="btn-reset-data" class="btn-drawer-action btn-drawer-danger">RESET PROGRESS</button>
+        </div>
+      </div>
+
+      <!-- Dataset Architecture Info -->
+      <div class="settings-item-block">
+        <div class="settings-label-title">ACTIVE DATASET BENCHMARK</div>
+        <p class="settings-desc-text">
+          Target: <strong>JLPT N4 (December 6, 2026)</strong><br>
+          Archive: 273 Kanji & 150 Vocabulary across Sets A, B, and C. Zero external telemetry.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       CLICK-TO-DEFINE INTERACTIVE VOCABULARY POPOVER / BOTTOM SHEET
+       Displays word base, reading, part of speech, meanings & audio
+       ==================================================================== -->
+  <div id="token-def-popover" class="token-def-popover" aria-hidden="true">
+    <div class="popover-panel" role="dialog" aria-label="Word Definition">
+      <div class="popover-header">
+        <div class="popover-term-block">
+          <span class="popover-surface" id="popover-surface">漢字</span>
+          <span class="popover-reading" id="popover-reading">かんじ</span>
+        </div>
+        <div class="popover-actions">
+          <button id="popover-audio-btn" class="popover-icon-btn" title="Pronounce Japanese Audio" aria-label="Pronounce">
+            <svg viewBox="0 0 24 24">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+          </button>
+          <button id="popover-close-btn" class="popover-icon-btn" title="Close Definition" aria-label="Close">
+            <svg viewBox="0 0 24 24">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="popover-meta">
+        <span class="popover-pos-badge" id="popover-pos">Noun</span>
+        <span class="popover-base-label" id="popover-base">Base: 漢字</span>
+      </div>
+      <div class="popover-meanings" id="popover-meanings">
+        Chinese character; kanji
+      </div>
+      <div class="popover-footer">
+        <button id="popover-save-srs-btn" class="btn-popover-save">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span id="popover-save-label">SAVE TO STUDY DECK</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Toast Notifications Host -->
+  <div id="minimal-toast-host" class="minimal-toast-host" aria-live="polite"></div>
+
+  <!-- Main Application Logic -->
+  <script src="app.js" charset="UTF-8"></script>
+</body>
+</html>

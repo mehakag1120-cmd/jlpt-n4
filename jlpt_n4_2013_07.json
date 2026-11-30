@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "title": "JLPT N4 Past Paper - July 2013",
+    "paperId": "2013-07",
+    "yearLabel": "2013年7月",
+    "targetExam": "JLPT N4",
+    "generatedOn": "2026-11-30",
+    "schemaVersion": "1.0"
+  },
+  "sections": {
+    "kanji": [
+      {
+        "id": "201307-K-01",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "この部屋は明るくてきれいです。",
+        "targetWord": "明るい",
+        "targetKanji": [
+          "明"
+        ],
+        "options": [
+          "あかるい",
+          "ひろい",
+          "あたらしい",
+          "すずしい"
+        ],
+        "correctIndex": 0,
+        "explanation": "「明るい（あかるい）」means 'bright'."
+      },
+      {
+        "id": "201307-K-02",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "あしたは特別な日です。",
+        "targetWord": "特別",
+        "targetKanji": [
+          "特",
+          "別"
+        ],
+        "options": [
+          "とくべつ",
+          "とうべつ",
+          "とくべち",
+          "とうべち"
+        ],
+        "correctIndex": 0,
+        "explanation": "「特別（とくべつ）」means 'special'."
+      },
+      {
+        "id": "201307-K-03",
+        "mondai": 1,
+        "subType": "kanji_reading",
+        "prompt": "日本の地理を勉強しています。",
+        "targetWord": "地理",
+        "targetKanji": [
+          "地",
+          "理"
+        ],
+        "options": [
+          "ちり",
+          "じり",
+          "ちいり",
+          "じいり"
+        ],
+        "correctIndex": 0,
+        "explanation": "「地理（ちり）」means 'geography'."
+      },
+      {
+        "id": "201307-K-10",
+        "mondai": 2,
+        "subType": "orthography",
+        "prompt": "なつやすみにうみへいきました。",
+        "targetReading": "うみ",
+        "targetKanji": [
+          "海"
+        ],
+        "options": [
+          "池",
+          "湖",
+          "海",
+          "川"
+        ],
+        "correctIndex": 2,
+        "explanation": "「海（うみ）」means 'sea / ocean'."
+      },
+      {
+        "id": "201307-K-11",
+        "mondai": 2,
+        "subType": "orthography",
+        "prompt": "てがみをかいて、きってをはりました。",
+        "targetReading": "きって",
+        "targetKanji": [
+          "切",
+          "手"
+        ],
+        "options": [
+          "切手",
+          "切符",
+          "手紙",
+          "切店"
+        ],
+        "correctIndex": 0,
+        "explanation": "「切手（きって）」means 'postage stamp'."
+      }
+    ],
+    "vocabulary": [
+      {
+        "id": "201307-V-16",
+        "mondai": 3,
+        "subType": "context",
+        "prompt": "あぶないですから、きかいには（　）ください。",
+        "targetWord": "さわらないで",
+        "reading": "さわらないで",
+        "options": [
+          "さわらないで",
+          "うごかないで",
+          "とまらないで",
+          "ひろわないで"
+        ],
+        "correctIndex": 0,
+        "explanation": "「機械に触らないでください」means 'Please do not touch the machine'."
+      },
+      {
+        "id": "201307-V-25",
+        "mondai": 4,
+        "subType": "paraphrase",
+        "prompt": "このみちをまっすぐいくと、ゆうびんきょくがあります。",
+        "targetWord": "まっすぐ",
+        "options": [
+          "まがらないで",
+          "いそがないで",
+          "やすまないで",
+          "とまらないで"
+        ],
+        "correctIndex": 0,
+        "explanation": "「まっすぐ行く」means 'to go straight without turning (曲がらないで)'."
+      },
+      {
+        "id": "201307-V-30",
+        "mondai": 5,
+        "subType": "usage",
+        "targetWord": "あんしん",
+        "options": [
+          "にもつが無事に届いて、あんしんしました。",
+          "このりょうりはとてもあんしんです。",
+          "あしたはあんしんのてんきになるでしょう。",
+          "えきのちかくにあんしんのホテルがあります。"
+        ],
+        "correctIndex": 0,
+        "explanation": "「安心する（あんしんする）」means 'to feel relieved'."
+      }
+    ],
+    "grammar": [
+      {
+        "id": "201307-G-01",
+        "mondai": 1,
+        "subType": "sentence_grammar",
+        "prompt": "わたしは兄（　）せが高いです。",
+        "grammarPoint": "〜より (comparison)",
+        "options": [
+          "ほど",
+          "より",
+          "から",
+          "まで"
+        ],
+        "correctIndex": 1,
+        "explanation": "「AはBより〜」means 'A is more ~ than B' ('I am taller than my older brother')."
+      },
+      {
+        "id": "201307-G-16",
+        "mondai": 2,
+        "subType": "composition_scramble",
+        "sentencePrefix": "ここは",
+        "slots": [
+          "___",
+          "___",
+          "★",
+          "___"
+        ],
+        "sentenceSuffix": "ところです。",
+        "options": [
+          "とても",
+          "静かで",
+          "住みやすい",
+          "まちが"
+        ],
+        "correctOrderIndices": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "starCorrectIndex": 1,
+        "fullSentence": "ここは まちが とても 静かで 住みやすい ところです。",
+        "grammarPoint": "な-adjective + で (connecting clauses)",
+        "explanation": "まちが(4) → とても(1) → 静かで(2) → 住みやすい(3)."
+      }
+    ],
+    "reading": [
+      {
+        "id": "201307-R-01",
+        "mondai": 4,
+        "subType": "short_passage",
+        "contextNote": "キムさんがリンさんにメールを送りました。",
+        "passage": "リンさん\nきょうの午後、いっしょに図書館へ行く約束をしていましたが、急な用事ができてしまいました。\nきょうは行けなくなりました。本当にごめんなさい。\nあしたの午後ならだいじょうぶですが、リンさんはどうですか。\nキム",
+        "questions": [
+          {
+            "id": "201307-R-01-Q1",
+            "prompt": "キムさんはどうしてこのメールを送りましたか。",
+            "options": [
+              "きょう図書館へ行く時間を知らせるため",
+              "きょう図書館へ行けなくなったことを伝えるため",
+              "リンさんに本を返してもらうため",
+              "あしたの用事をたのむため"
+            ],
+            "correctIndex": 1,
+            "explanation": "Kim had an urgent matter come up and wrote to say they cannot go to the library today."
+          }
+        ]
+      }
+    ]
+  }
+}
