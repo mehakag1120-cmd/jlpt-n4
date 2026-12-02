@@ -12,10 +12,11 @@
 
   <link rel="stylesheet" href="styles.css">
 
-  <!-- Preload JLPT N4 Dataset, Past Papers & Tokenizer -->
+  <!-- Preload JLPT N4 Dataset, Past Papers, Tokenizer & Translation Studio -->
   <script src="data.js" charset="UTF-8"></script>
   <script src="past_papers.js" charset="UTF-8"></script>
   <script src="tokenizer.js" charset="UTF-8"></script>
+  <script src="translator.js" charset="UTF-8"></script>
 </head>
 <body>
 
@@ -50,7 +51,8 @@
       <nav class="nav-pill-group" aria-label="Core Navigation">
         <button class="nav-pill-btn active" data-view="home">HOME</button>
         <button class="nav-pill-btn" data-view="quiz">QUIZ</button>
-        <button class="nav-pill-btn" data-view="pastpapers">EXAM PYQ</button>
+        <button class="nav-pill-btn" data-view="pastpapers">PYQ</button>
+        <button class="nav-pill-btn" data-view="translate">TRANSLATE</button>
         <button class="nav-pill-btn" data-view="library">LIBRARY</button>
       </nav>
 
@@ -440,6 +442,100 @@
           <span><kbd class="shortcut-kbd">R</kbd> Pronounce Audio</span>
           <span><kbd class="shortcut-kbd">Space</kbd> / <kbd class="shortcut-kbd">Enter</kbd> Next Question</span>
           <span class="desktop-only">• Click any word in passages for definition & audio</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         VIEW: TRANSLATION STUDIO (N4 SENTENCE & PASSAGE TRANSLATION LAB)
+         Randomly Generated Sentences/Passages + Chatbox Evaluation Engine
+         ================================================================== -->
+    <section id="view-translate" class="view-pane">
+      <div class="translate-view-wrap">
+
+        <!-- Studio Header Bar -->
+        <div class="pyq-header-bar">
+          <div class="pyq-title-row">
+            <div>
+              <span class="pyq-editorial-label">ACTIVE RECALL • N4 GRAMMAR & KANJI</span>
+              <h2 class="pyq-display-title">
+                TRANSLATION <span class="serif-sub">Sentence & Passage Studio</span>
+              </h2>
+            </div>
+            <div class="pyq-count-indicator" id="translate-stats-badge">
+              0 EVALUATED • AVG —
+            </div>
+          </div>
+
+          <!-- Level / Difficulty Mode Selector -->
+          <div class="pyq-submode-pills" role="tablist" aria-label="Translation Mode">
+            <button class="translate-mode-btn active" data-translate-mode="sentence" role="tab" aria-selected="true">
+              <span class="pyq-tab-num">01</span> SENTENCES (EASY — SINGLE PATTERN)
+            </button>
+            <button class="translate-mode-btn" data-translate-mode="passage" role="tab" aria-selected="false">
+              <span class="pyq-tab-num">02</span> PASSAGES (TOUGHER — PARAGRAPH)
+            </button>
+          </div>
+
+          <!-- Utility Controls Strip -->
+          <div class="translate-controls-strip">
+            <div class="translate-controls-left">
+              <button id="btn-translate-furigana" class="btn-furigana-switch active" type="button" aria-pressed="true" title="Toggle Furigana Display">
+                <span class="switch-bullet"></span>
+                <span class="switch-label">RUBY ON</span>
+              </button>
+              <button id="btn-translate-audio" class="btn-translate-util" type="button" title="Pronounce Generated Japanese (R)">
+                <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <span>LISTEN (R)</span>
+              </button>
+            </div>
+            <button id="btn-translate-new" class="btn-pyq-next" type="button">
+              GENERATE NEW PROMPT &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Source Prompt Display Card -->
+        <div class="translate-prompt-card" id="translate-prompt-card">
+          <div class="translate-prompt-meta">
+            <div class="pyq-badge-group">
+              <span class="pyq-badge badge-year" id="translate-mode-badge">EASY • SINGLE SENTENCE</span>
+              <span class="pyq-badge" id="translate-topic-badge">N4 GRAMMAR</span>
+              <span class="pyq-badge" id="translate-kanji-count-badge">0 KANJI</span>
+            </div>
+            <span class="translate-hint-note">Click any Japanese word for instant reading & meaning</span>
+          </div>
+
+          <div id="translate-source-text" class="reading-passage-content translate-source-content">
+            <!-- Dynamically generated N4 sentence or paragraph with clickable tokens -->
+          </div>
+        </div>
+
+        <!-- Interactive Evaluation Chatbox -->
+        <div class="translate-chat-panel" id="translate-chat-panel">
+          <div class="translate-chat-header">
+            <span class="pyq-editorial-label" style="margin:0;">EVALUATION CHATBOX</span>
+            <span class="translate-chat-sub">Translate into natural English below to receive accuracy scoring & breakdown</span>
+          </div>
+
+          <div id="translate-chat-thread" class="translate-chat-thread" aria-live="polite">
+            <!-- Chat messages (Prompt, User Submission, Detailed Evaluation Results) injected here -->
+          </div>
+
+          <form id="translate-chat-form" class="translate-chat-composer">
+            <textarea
+              id="translate-input"
+              class="translate-chat-textarea"
+              rows="2"
+              placeholder="Type your English translation of the Japanese text above... (Enter to evaluate, Shift+Enter for new line)"
+              aria-label="English Translation Input"
+            ></textarea>
+            <div class="translate-composer-actions">
+              <button type="button" id="btn-translate-clear-chat" class="btn-star-clear" title="Clear input">CLEAR</button>
+              <button type="submit" id="btn-translate-submit" class="btn-pyq-next">EVALUATE TRANSLATION &rarr;</button>
+            </div>
+          </form>
         </div>
 
       </div>

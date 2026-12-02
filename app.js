@@ -85,6 +85,15 @@
       starCorrect: false,
       readingAnswers: {},
       activeToken: null
+    },
+
+    // Translation Studio State
+    translate: {
+      mode: 'sentence', // 'sentence' | 'passage'
+      furiganaVisible: true,
+      currentPrompt: null,
+      evaluatedCount: 0,
+      scoreHistory: []
     }
   };
 
@@ -1704,21 +1713,22 @@
 
     Object.keys(papers).forEach(paperKey => {
       const paper = papers[paperKey];
-      const yearLabel = paper.meta?.yearLabel?.replace('年', '') || paper.meta?.paperId || paperKey;
+      const paperId = paper.meta?.paperId || paperKey;
+      const yearLabel = (paper.meta?.yearLabel || paperId).replace('年', '');
       const sec = paper.sections;
       if (sec && Array.isArray(sec.kanji)) {
         sec.kanji.forEach(k => {
-          state.pyq.allKanjiItems.push({ ...k, paperYear: yearLabel, sectionType: 'kanji' });
+          state.pyq.allKanjiItems.push({ ...k, paperId, paperYear: yearLabel, sectionType: 'kanji' });
         });
       }
       if (sec && Array.isArray(sec.grammar)) {
         sec.grammar.forEach(g => {
-          state.pyq.allGrammarItems.push({ ...g, paperYear: yearLabel, sectionType: 'grammar' });
+          state.pyq.allGrammarItems.push({ ...g, paperId, paperYear: yearLabel, sectionType: 'grammar' });
         });
       }
       if (sec && Array.isArray(sec.reading)) {
         sec.reading.forEach(r => {
-          state.pyq.allReadingItems.push({ ...r, paperYear: yearLabel, sectionType: 'reading' });
+          state.pyq.allReadingItems.push({ ...r, paperId, paperYear: yearLabel, sectionType: 'reading' });
         });
       }
     });
@@ -1736,21 +1746,21 @@
 
     // 1. Filter Kanji
     state.pyq.filteredKanji = state.pyq.allKanjiItems.filter(item => {
-      const matchPaper = selectedPaper === 'ALL' || item.paperYear === selectedPaper;
+      const matchPaper = selectedPaper === 'ALL' || item.paperId === selectedPaper;
       const matchType = kanjiSubType === 'ALL' || item.subType === kanjiSubType;
       return matchPaper && matchType;
     });
 
     // 2. Filter Grammar
     state.pyq.filteredGrammar = state.pyq.allGrammarItems.filter(item => {
-      const matchPaper = selectedPaper === 'ALL' || item.paperYear === selectedPaper;
+      const matchPaper = selectedPaper === 'ALL' || item.paperId === selectedPaper;
       const matchType = grammarSubType === 'ALL' || item.subType === grammarSubType;
       return matchPaper && matchType;
     });
 
     // 3. Filter Reading
     state.pyq.filteredReading = state.pyq.allReadingItems.filter(item => {
-      const matchPaper = selectedPaper === 'ALL' || item.paperYear === selectedPaper;
+      const matchPaper = selectedPaper === 'ALL' || item.paperId === selectedPaper;
       const matchType = readingSubType === 'ALL' || item.subType === readingSubType;
       return matchPaper && matchType;
     });
@@ -2546,13 +2556,13 @@
       }).join('');
 
       passageHtml = `
-        <div style="margin-bottom:14px;line-height:1.8;">${window.JLPT_TOKENIZER.renderPassageHTML(item.passage || '')}</div>
-        <div class="reading-table-wrap">
+        <div class="reading-table-wrap" style="margin-bottom:16px;">
           <table class="reading-ir-table">
             <thead><tr>${tableHeaders}</tr></thead>
             <tbody>${tableRows}</tbody>
           </table>
-        </div>`;
+        </div>
+        <div style="line-height:1.9;">${window.JLPT_TOKENIZER.renderPassageHTML(item.passage || '')}</div>`;
     } else {
       passageHtml = window.JLPT_TOKENIZER.renderPassageHTML(item.passage || '');
     }
@@ -2658,6 +2668,7 @@
           <!-- Left: Passage Text with Tokenizer Spans -->
           <div class="reading-passage-panel">
             ${item.contextNote ? `<div class="reading-context-note">${item.contextNote}</div>` : ''}
+            ${item.title ? `<h3 class="reading-passage-title">${item.title}</h3>` : ''}
             <div class="reading-passage-content ${!furiganaVisible ? 'hide-furigana' : ''}">
               ${passageHtml}
             </div>
@@ -2991,6 +3002,350 @@
   }
 
   // ==========================================================================
+  // TRANSLATION STUDIO ENGINE (N4 SENTENCES & PASSAGES + CHATBOX EVALUATOR)
+  // ==========================================================================
+
+  function escapeTranslateHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function updateTranslateStatsBadge() {
+    const badge = document.getElementById('translate-stats-badge');
+    if (!badge) return;
+    const count = state.translate.evaluatedCount;
+    if (count === 0) {
+      badge.textContent = '0 EVALUATED • AVG —';
+      return;
+    }
+    const sum = state.translate.scoreHistory.reduce((a, b) => a + b, 0);
+    const avg = Math.round(sum / state.translate.scoreHistory.length);
+    badge.textContent = `${count} EVALUATED • AVG ${avg}%`;
+  }
+
+  function generateNewTranslatePrompt() {
+    if (!window.JLPT_TRANSLATOR) {
+      console.warn('JLPT_TRANSLATOR not loaded');
+      return;
+    }
+
+    const promptObj = window.JLPT_TRANSLATOR.generatePrompt(state.translate.mode);
+    state.translate.currentPrompt = promptObj;
+    renderTranslatePrompt();
+    resetTranslateChatThread(promptObj);
+  }
+
+  function renderTranslatePrompt() {
+    const promptObj = state.translate.currentPrompt;
+    const sourceEl = document.getElementById('translate-source-text');
+    const modeBadge = document.getElementById('translate-mode-badge');
+    const topicBadge = document.getElementById('translate-topic-badge');
+    const kanjiCountBadge = document.getElementById('translate-kanji-count-badge');
+
+    if (!promptObj || !sourceEl) return;
+
+    if (modeBadge) {
+      modeBadge.textContent = promptObj.mode === 'passage'
+        ? `TOUGHER • ${promptObj.sentences.length}-SENTENCE PASSAGE`
+        : 'EASY • SINGLE SENTENCE';
+    }
+    if (topicBadge) {
+      topicBadge.textContent = (promptObj.topic || 'N4 GRAMMAR').toUpperCase();
+    }
+    if (kanjiCountBadge) {
+      kanjiCountBadge.textContent = `${(promptObj.kanjiDetails || []).length} TARGET KANJI`;
+    }
+
+    sourceEl.classList.toggle('hide-furigana', !state.translate.furiganaVisible);
+
+    if (window.JLPT_TOKENIZER) {
+      sourceEl.innerHTML = window.JLPT_TOKENIZER.renderPassageHTML(promptObj.jp);
+      sourceEl.querySelectorAll('.vocab-token').forEach(token => {
+        token.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openTokenPopover(token);
+        });
+        token.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openTokenPopover(token);
+          }
+        });
+      });
+    } else {
+      sourceEl.textContent = promptObj.jp;
+    }
+  }
+
+  function resetTranslateChatThread(promptObj) {
+    const thread = document.getElementById('translate-chat-thread');
+    const input = document.getElementById('translate-input');
+    if (input) input.value = '';
+    if (!thread) return;
+
+    const isPassage = promptObj.mode === 'passage';
+    thread.innerHTML = `
+      <div class="chat-msg chat-msg-system">
+        <span class="chat-msg-label">TRANSLATION PROMPT • ${isPassage ? 'PARAGRAPH MODE' : 'SENTENCE MODE'}</span>
+        <div class="chat-bubble">
+          ${isPassage
+            ? `Read all <strong>${promptObj.sentences.length} sentences</strong> above carefully and type your full English translation below. The evaluator checks meaning, N4 grammar nuances, and each sentence individually.`
+            : `Translate the Japanese sentence above into natural English below. Click any Japanese word above if you need a reading or meaning hint before submitting.`}
+        </div>
+      </div>`;
+  }
+
+  function appendTranslateUserBubble(userText) {
+    const thread = document.getElementById('translate-chat-thread');
+    if (!thread) return;
+
+    const msgEl = document.createElement('div');
+    msgEl.className = 'chat-msg chat-msg-user';
+    msgEl.innerHTML = `
+      <span class="chat-msg-label">YOUR TRANSLATION</span>
+      <div class="chat-bubble">${escapeTranslateHtml(userText).replace(/\n/g, '<br>')}</div>`;
+    thread.appendChild(msgEl);
+    thread.scrollTop = thread.scrollHeight;
+  }
+
+  function appendTranslateEvaluationBubble(evalResult) {
+    const thread = document.getElementById('translate-chat-thread');
+    if (!thread) return;
+
+    const msgEl = document.createElement('div');
+    msgEl.className = 'chat-msg chat-msg-eval';
+
+    if (evalResult.error) {
+      msgEl.innerHTML = `
+        <span class="chat-msg-label">EVALUATOR NOTICE</span>
+        <div class="chat-msg-system">
+          <div class="chat-bubble">${escapeTranslateHtml(evalResult.error)}</div>
+        </div>`;
+      thread.appendChild(msgEl);
+      thread.scrollTop = thread.scrollHeight;
+      return;
+    }
+
+    const sentencesHtml = evalResult.sentenceResults.map(sr => {
+      const statusLabel = sr.status === 'accurate' ? 'ACCURATE' :
+                          sr.status === 'partial' ? 'PARTIAL' : 'MISSED';
+
+      const matchedChips = (sr.matchedLabels || []).map(l =>
+        `<span class="concept-pill matched">MATCHED: ${escapeTranslateHtml(l)}</span>`
+      ).join('');
+
+      const missedChips = (sr.missedLabels || []).map(l =>
+        `<span class="concept-pill missed">MISSED: ${escapeTranslateHtml(l)}</span>`
+      ).join('');
+
+      const kanjiChipsHtml = (sr.kanjiDetails || []).map(kd => `
+        <button type="button" class="eval-kanji-chip" data-kanji-id="${escapeTranslateHtml(kd.id)}" title="Inspect Kanji Flashcard">
+          <span class="k-char">${escapeTranslateHtml(kd.character)}</span>
+          <span class="k-meta">${escapeTranslateHtml(kd.kunyomi || kd.onyomi || '')} — ${escapeTranslateHtml(kd.meanings)}</span>
+        </button>`
+      ).join('');
+
+      return `
+        <div class="eval-sentence-card">
+          <div class="eval-sentence-head">
+            <div class="eval-sentence-badges">
+              <span class="pyq-badge">SENTENCE ${sr.index}</span>
+              <span class="eval-status-pill ${sr.status}">${statusLabel} • ${sr.score}%</span>
+            </div>
+            <button type="button" class="pyq-audio-action-btn" data-eval-audio="${encodeURIComponent(sr.jp)}" title="Pronounce Sentence">
+              <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
+          </div>
+
+          <div>
+            <div class="eval-jp-line">${escapeTranslateHtml(sr.jp)}</div>
+            <div class="eval-reading-line">${escapeTranslateHtml(sr.reading)}</div>
+          </div>
+
+          <div class="eval-ref-translation">
+            <strong>REFERENCE TRANSLATION</strong>
+            <div>${escapeTranslateHtml(sr.en)}</div>
+            ${sr.altEn ? `<div style="font-size:0.82rem;color:var(--text-secondary);margin-top:3px;">Alt: ${escapeTranslateHtml(sr.altEn)}</div>` : ''}
+          </div>
+
+          ${sr.polarityAlert ? `<div class="eval-polarity-alert">${escapeTranslateHtml(sr.polarityAlert)}</div>` : ''}
+
+          <div class="eval-concept-pills">
+            ${matchedChips}${missedChips}
+          </div>
+
+          <div class="eval-grammar-box">
+            <div class="eval-grammar-title">GRAMMAR: ${escapeTranslateHtml(sr.grammarPoint)}</div>
+            <div class="eval-explanation-text">${escapeTranslateHtml(sr.grammarExplanation)}</div>
+            <div class="eval-explanation-text" style="margin-top:4px;color:var(--text-primary);"><strong>Breakdown:</strong> ${escapeTranslateHtml(sr.explanation)}</div>
+          </div>
+
+          ${kanjiChipsHtml ? `
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <span style="font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.1em;color:var(--text-muted);text-transform:uppercase;">KANJI USED IN THIS SENTENCE (CLICK TO INSPECT):</span>
+              <div class="eval-kanji-row">${kanjiChipsHtml}</div>
+            </div>` : ''}
+        </div>`;
+    }).join('');
+
+    const isHigh = evalResult.overallScore >= 75;
+    msgEl.innerHTML = `
+      <span class="chat-msg-label">EVALUATION REPORT</span>
+      <div class="eval-result-card">
+        <div class="eval-score-banner">
+          <div class="eval-score-left">
+            <span class="eval-score-number ${isHigh ? 'high' : ''}">${evalResult.overallScore}%</span>
+            <div class="eval-verdict-block">
+              <span class="eval-verdict-title">${escapeTranslateHtml(evalResult.verdict)}</span>
+              <span class="eval-summary-note">${escapeTranslateHtml(evalResult.summaryNote)}</span>
+            </div>
+          </div>
+          <button type="button" class="btn-pyq-next btn-eval-next-prompt">NEXT PROMPT &rarr;</button>
+        </div>
+
+        <div class="eval-sentences-list">
+          ${sentencesHtml}
+        </div>
+      </div>`;
+
+    thread.appendChild(msgEl);
+
+    // Wire audio replay buttons inside evaluation cards
+    msgEl.querySelectorAll('[data-eval-audio]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = decodeURIComponent(btn.getAttribute('data-eval-audio'));
+        speakJapanese(text);
+      });
+    });
+
+    // Wire clickable Kanji inspection chips
+    msgEl.querySelectorAll('.eval-kanji-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const kId = chip.getAttribute('data-kanji-id');
+        const kObj = state.kanjiMap.get(kId);
+        if (kObj) openInspectionModal(kObj);
+      });
+    });
+
+    // Wire Next Prompt button inside card
+    const nextBtn = msgEl.querySelector('.btn-eval-next-prompt');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', generateNewTranslatePrompt);
+    }
+
+    // Scroll cleanly to the top of this evaluation report so the score banner is immediately visible
+    thread.scrollTo({
+      top: Math.max(0, msgEl.offsetTop - thread.offsetTop - 12),
+      behavior: 'smooth'
+    });
+  }
+
+  function handleTranslateSubmit(e) {
+    if (e) e.preventDefault();
+    const input = document.getElementById('translate-input');
+    if (!input || !window.JLPT_TRANSLATOR || !state.translate.currentPrompt) return;
+
+    const userText = input.value.trim();
+    if (!userText) {
+      showToast('Type your English translation first.');
+      return;
+    }
+
+    appendTranslateUserBubble(userText);
+    const result = window.JLPT_TRANSLATOR.evaluateTranslation(state.translate.currentPrompt, userText);
+    appendTranslateEvaluationBubble(result);
+
+    if (!result.error) {
+      state.translate.evaluatedCount += 1;
+      state.translate.scoreHistory.push(result.overallScore);
+      updateTranslateStatsBadge();
+      input.value = '';
+    }
+  }
+
+  function wireTranslateEventListeners() {
+    // Mode toggle pills: Sentence vs Passage
+    document.querySelectorAll('.translate-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-translate-mode');
+        if (!mode || mode === state.translate.mode) return;
+        state.translate.mode = mode;
+
+        document.querySelectorAll('.translate-mode-btn').forEach(b => {
+          const isAct = b.getAttribute('data-translate-mode') === mode;
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+
+        generateNewTranslatePrompt();
+      });
+    });
+
+    // Furigana toggle
+    const furiBtn = document.getElementById('btn-translate-furigana');
+    if (furiBtn) {
+      furiBtn.addEventListener('click', () => {
+        state.translate.furiganaVisible = !state.translate.furiganaVisible;
+        furiBtn.classList.toggle('active', state.translate.furiganaVisible);
+        furiBtn.setAttribute('aria-pressed', state.translate.furiganaVisible ? 'true' : 'false');
+        const label = furiBtn.querySelector('.switch-label');
+        if (label) label.textContent = state.translate.furiganaVisible ? 'RUBY ON' : 'RUBY OFF';
+        const srcEl = document.getElementById('translate-source-text');
+        if (srcEl) srcEl.classList.toggle('hide-furigana', !state.translate.furiganaVisible);
+      });
+    }
+
+    // Audio playback
+    const audioBtn = document.getElementById('btn-translate-audio');
+    if (audioBtn) {
+      audioBtn.addEventListener('click', () => {
+        if (state.translate.currentPrompt && state.translate.currentPrompt.jp) {
+          speakJapanese(state.translate.currentPrompt.jp);
+        }
+      });
+    }
+
+    // Generate New Prompt
+    const newBtn = document.getElementById('btn-translate-new');
+    if (newBtn) {
+      newBtn.addEventListener('click', generateNewTranslatePrompt);
+    }
+
+    // Clear input
+    const clearBtn = document.getElementById('btn-translate-clear-chat');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        const input = document.getElementById('translate-input');
+        if (input) {
+          input.value = '';
+          input.focus();
+        }
+      });
+    }
+
+    // Chatbox form submit
+    const form = document.getElementById('translate-chat-form');
+    if (form) {
+      form.addEventListener('submit', handleTranslateSubmit);
+    }
+
+    // Enter to submit (Shift+Enter for newline)
+    const textarea = document.getElementById('translate-input');
+    if (textarea) {
+      textarea.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          handleTranslateSubmit(e);
+        }
+      });
+    }
+  }
+
+  // ==========================================================================
   // NAVIGATION & VIEW SWITCHING
   // ==========================================================================
 
@@ -3017,11 +3372,17 @@
     // Scroll to top
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
-    // Hide docked tab while actively inside Quiz view to declutter mobile viewports
+    // Always restore user-chosen polarity when switching views (prevents Home scroll-observer dark bleed)
+    document.documentElement.setAttribute('data-theme', state.theme);
+
+    // Hide docked tab while actively inside Quiz or Translate view to declutter mobile viewports
     const dockedJump = document.getElementById('docked-quiz-jump');
     if (dockedJump) {
-      dockedJump.style.display = viewName === 'quiz' ? 'none' : '';
+      dockedJump.style.display = (viewName === 'quiz' || viewName === 'translate') ? 'none' : '';
     }
+
+    // Close floating definition popover on view switch
+    closeTokenPopover();
 
     // Handle view-specific initializations
     if (viewName === 'home') {
@@ -3034,6 +3395,10 @@
       }
     } else if (viewName === 'pastpapers') {
       renderPyqArena();
+    } else if (viewName === 'translate') {
+      if (!state.translate.currentPrompt) {
+        generateNewTranslatePrompt();
+      }
     } else if (viewName === 'library') {
       renderLibrary();
     }
@@ -3050,20 +3415,25 @@
         return;
       }
 
-      // Escape closes modals
+      // Escape closes modals & popovers
       if (e.key === 'Escape') {
         closeInspectionModal();
         closeInterventionModal();
         closeSettingsDrawer();
+        closeTokenPopover();
+        return;
+      }
+
+      // Translation Studio Shortcuts
+      if (state.currentView === 'translate') {
+        if ((e.key === 'r' || e.key === 'R') && state.translate.currentPrompt) {
+          speakJapanese(state.translate.currentPrompt.jp);
+        }
         return;
       }
 
       // Past Paper Shortcuts
       if (state.currentView === 'pastpapers') {
-        if (e.key === 'Escape') {
-          closeTokenPopover();
-          return;
-        }
         if (state.pyq.activeSection === 'kanji') {
           const item = state.pyq.filteredKanji[state.pyq.kanjiIndex];
           if (item) {
@@ -3078,7 +3448,7 @@
             }
             if ((e.key === ' ' || e.key === 'Enter') && state.pyq.kanjiAnswered) {
               e.preventDefault();
-              nextPyqKanjiQuestion();
+              changePyqKanji(1);
             }
           }
         } else if (state.pyq.activeSection === 'grammar') {
@@ -3095,7 +3465,7 @@
             }
             if ((e.key === ' ' || e.key === 'Enter') && state.pyq.grammarAnswered) {
               e.preventDefault();
-              nextPyqGrammarQuestion();
+              changePyqGrammar(1);
             }
           }
         }
@@ -3426,6 +3796,7 @@
     wireEventListeners();
     initPastPapersData();
     wirePyqEventListeners();
+    wireTranslateEventListeners();
 
     console.log(`lastresort initialized. ${state.kanjiList.length} Kanji, ${state.vocabList.length} Vocabulary loaded.`);
   }
