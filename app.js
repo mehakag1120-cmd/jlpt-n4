@@ -1714,7 +1714,7 @@
     Object.keys(papers).forEach(paperKey => {
       const paper = papers[paperKey];
       const paperId = paper.meta?.paperId || paperKey;
-      const yearLabel = (paper.meta?.yearLabel || paperId).replace('年', '');
+      const yearLabel = paper.meta?.yearLabel || paperId;
       const sec = paper.sections;
       if (sec && Array.isArray(sec.kanji)) {
         sec.kanji.forEach(k => {
@@ -2619,19 +2619,36 @@
         </div>`;
     }).join('');
 
-    const passageLabel = item.subType === 'short_passage' ? '短文 (Short Passage)' :
+    const passageLabel = item.subType === 'short_passage' ? '短文 (Short Memo)' :
                          item.subType === 'medium_passage' ? '中文 (Medium Passage)' :
-                         item.subType === 'cloze_passage' ? '文章の文法 (Cloze Passage)' :
-                         '情報検索 (Information Retrieval)';
+                         item.subType === 'cloze_passage' ? '文章の文法 (Cloze)' :
+                         '情報検索 (Info Retrieval)';
 
-    // Build passage jump dropdown options
+    const qTotal = (item.questions || []).length;
+    const qBadgeLabel = `${qTotal} ${qTotal === 1 ? 'QUESTION' : 'QUESTIONS'}`;
+
+    // Build passage jump dropdown options with explicit question counts
     let jumpOptionsHtml = state.pyq.filteredReading.map((rItem, rIdx) => {
       const selected = (rIdx === currentIndex) ? 'selected' : '';
-      const pType = rItem.subType === 'short_passage' ? '短文' :
-                    rItem.subType === 'medium_passage' ? '中文' :
-                    rItem.subType === 'cloze_passage' ? '文章の文法' : '情報検索';
-      return `<option value="${rIdx}" ${selected}>${rIdx + 1}. ${rItem.paperYear} (${pType})</option>`;
+      const pType = rItem.subType === 'short_passage' ? '短文 Short' :
+                    rItem.subType === 'medium_passage' ? '中文 Medium' :
+                    rItem.subType === 'cloze_passage' ? '文章 Cloze' : '情報 Info';
+      const rqCount = (rItem.questions || []).length;
+      return `<option value="${rIdx}" ${selected}>${rIdx + 1}. ${rItem.paperYear} — ${pType} (${rqCount}Q)</option>`;
     }).join('');
+
+    const hasMediumInAll = state.pyq.allReadingItems.some(r => (r.questions || []).length >= 3);
+    const archiveNoteHtml = (qTotal === 1 && hasMediumInAll) ? `
+      <div class="reading-excerpt-note">
+        <div class="reading-excerpt-note-title">SHORT PASSAGE EXCERPT (${qBadgeLabel} IN ARCHIVE)</div>
+        <p class="reading-excerpt-note-desc">
+          This exam file includes a 1-question Mondai 4 short notice. Multi-question passages in this repository include <strong>2010–2011 Medium Essay (4Q)</strong>, <strong>2012 Cloze (3Q)</strong>, and <strong>2018 Info Table (2Q)</strong>.
+        </p>
+        <div class="reading-excerpt-actions">
+          <button type="button" class="btn-star-clear" id="btn-jump-medium-passage">OPEN 4-QUESTION PASSAGE &rarr;</button>
+          <button type="button" class="btn-star-clear" id="btn-jump-translate-passage">OPEN TRANSLATION STUDIO &rarr;</button>
+        </div>
+      </div>` : '';
 
     container.innerHTML = `
       <div class="reading-reader-container">
@@ -2657,6 +2674,7 @@
             <span class="pyq-badge badge-year">${item.paperYear} EXAM</span>
             <span class="pyq-badge">MONDAI ${item.mondai}</span>
             <span class="pyq-badge">${passageLabel}</span>
+            <span class="pyq-badge">${qBadgeLabel}</span>
           </div>
           <div style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);">
             CLICK ANY WORD FOR LIVE DEFINITION & AUDIO
@@ -2668,7 +2686,7 @@
           <!-- Left: Passage Text with Tokenizer Spans -->
           <div class="reading-passage-panel">
             ${item.contextNote ? `<div class="reading-context-note">${item.contextNote}</div>` : ''}
-            ${item.title ? `<h3 class="reading-passage-title">${item.title}</h3>` : ''}
+            ${item.title ? `<h3 class="reading-passage-title">${item.title}${item.author ? ` <span class="reading-passage-author">— ${item.author}</span>` : ''}</h3>` : ''}
             <div class="reading-passage-content ${!furiganaVisible ? 'hide-furigana' : ''}">
               ${passageHtml}
             </div>
@@ -2677,6 +2695,7 @@
           <!-- Right: Questions Column -->
           <div class="reading-questions-panel">
             ${questionsHtml}
+            ${archiveNoteHtml}
           </div>
         </div>
 
@@ -2748,6 +2767,38 @@
           renderPyqArena();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+      });
+    }
+
+    const jumpMedBtn = container.querySelector('#btn-jump-medium-passage');
+    if (jumpMedBtn) {
+      jumpMedBtn.addEventListener('click', () => {
+        state.pyq.selectedPaper = 'ALL';
+        state.pyq.readingSubType = 'ALL';
+        const paperSel = document.getElementById('pyq-paper-select');
+        const readSel = document.getElementById('pyq-reading-type-select');
+        if (paperSel) paperSel.value = 'ALL';
+        if (readSel) readSel.value = 'ALL';
+        applyPyqFilters();
+        const medIdx = state.pyq.filteredReading.findIndex(r => (r.questions || []).length >= 3 && r.subType === 'medium_passage');
+        state.pyq.readingIndex = medIdx >= 0 ? medIdx : 0;
+        closeTokenPopover();
+        renderPyqArena();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    const jumpTransBtn = container.querySelector('#btn-jump-translate-passage');
+    if (jumpTransBtn) {
+      jumpTransBtn.addEventListener('click', () => {
+        state.translate.mode = 'passage';
+        document.querySelectorAll('.translate-mode-btn').forEach(b => {
+          const isAct = b.getAttribute('data-translate-mode') === 'passage';
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+        switchView('translate');
+        generateNewTranslatePrompt();
       });
     }
   }

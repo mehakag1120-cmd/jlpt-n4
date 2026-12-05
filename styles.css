@@ -4620,3 +4620,42 @@ ruby rt {
     text-align: center;
   }
 }
+
+.reading-passage-author {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.reading-excerpt-note {
+  padding: 16px 18px;
+  background: var(--surface-alt);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--color-sakura-rose);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reading-excerpt-note-title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-sakura-deep);
+}
+
+.reading-excerpt-note-desc {
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.reading-excerpt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
